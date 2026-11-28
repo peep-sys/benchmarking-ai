@@ -2,7 +2,7 @@
 
 Status: draft for review by Ni and Codex. Nothing in this plan has been implemented.
 
-Sources: row 9 of [AI-eval-experiments.csv](../../AI-eval-experiments.csv) and Codex's proposal in [experiment-shortlist.md](../../experiment-shortlist.md).
+Sources: row 9 of [AI-eval-experiments.csv](../AI-eval-experiments.csv) and Codex's proposal in [experiment-shortlist.md](../experiment-shortlist.md).
 
 ## 1. What we are trying to learn
 
