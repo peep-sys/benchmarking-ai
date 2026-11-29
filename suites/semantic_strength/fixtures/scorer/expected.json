@@ -86,6 +86,29 @@
     "same_wording": {"per_item": {"A-revision": 0, "B-revision": null}, "usable_families": 1, "total_families": 2},
     "varied_wording": {"per_item": {"A-revision": 10, "B-revision": null}, "usable_families": 1, "total_families": 2}
   },
+  "metric_means_note": "Hand-entered. n_usable and mean_over_usable use the items this method answered; n_common and mean_over_common use the items every method answered. A zero count has a null mean.",
+  "metric_means": {
+    "extraction_error": {
+      "single_pass": {"n_usable": 7, "mean_over_usable": 4.285714285714286, "n_common": 5, "mean_over_common": 6},
+      "same_wording": {"n_usable": 6, "mean_over_usable": 1.6666666666666667, "n_common": 5, "mean_over_common": 2},
+      "varied_wording": {"n_usable": 6, "mean_over_usable": 2.5, "n_common": 5, "mean_over_common": 3}
+    },
+    "paraphrase_gap": {
+      "single_pass": {"n_usable": 1, "mean_over_usable": 10, "n_common": 0, "mean_over_common": null},
+      "same_wording": {"n_usable": 1, "mean_over_usable": 0, "n_common": 0, "mean_over_common": null},
+      "varied_wording": {"n_usable": 0, "mean_over_usable": null, "n_common": 0, "mean_over_common": null}
+    },
+    "irrelevant_context_gap": {
+      "single_pass": {"n_usable": 1, "mean_over_usable": 0, "n_common": 1, "mean_over_common": 0},
+      "same_wording": {"n_usable": 1, "mean_over_usable": 10, "n_common": 1, "mean_over_common": 10},
+      "varied_wording": {"n_usable": 1, "mean_over_usable": 0, "n_common": 1, "mean_over_common": 0}
+    },
+    "revision_change_error": {
+      "single_pass": {"n_usable": 1, "mean_over_usable": 20, "n_common": 1, "mean_over_common": 20},
+      "same_wording": {"n_usable": 1, "mean_over_usable": 0, "n_common": 1, "mean_over_common": 0},
+      "varied_wording": {"n_usable": 1, "mean_over_usable": 10, "n_common": 1, "mean_over_common": 10}
+    }
+  },
   "cost": {
     "actual_calls": 40,
     "calls_if_run_alone": {"single_pass": 8, "same_wording": 24, "varied_wording": 24}

@@ -12,7 +12,7 @@ The test calls two functions from the package at suites/semantic_strength/semant
         with the same keys and nesting as fixtures/scorer/expected.json
         for these keys: method_draws, rejected_draws, valid_draw_count,
         total_draw_count, answers, coverage, common_items, extraction_error,
-        invariance_gap, revision_change_error, cost.
+        invariance_gap, revision_change_error, metric_means, cost.
 
 Both are imported at module load, so a broken import fails the suite.
 
@@ -165,6 +165,9 @@ class Scorer(unittest.TestCase):
             TOLERANCE_POINTS,
             "revision_change_error",
         )
+
+    def test_metric_means(self):
+        self.assert_matches(self.got["metric_means"], EXPECTED["metric_means"], TOLERANCE_POINTS, "metric_means")
 
     def test_cost(self):
         self.assert_matches(self.got["cost"], EXPECTED["cost"], 0, "cost")

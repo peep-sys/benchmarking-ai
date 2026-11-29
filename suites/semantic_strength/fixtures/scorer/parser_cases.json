@@ -1,5 +1,5 @@
 {
-  "rule": "Trim outer whitespace. Empty after trimming: empty. A decimal matches ^\\d*\\.?\\d+$ and must lie in [0, 1]. A percentage matches ^\\d*\\.?\\d+\\s?%$ and must lie in [0, 100]; its value is divided by 100. A match outside its range: out_of_range. Anything else: not_numeric.",
+  "rule": "Trim outer whitespace. Empty after trimming: empty. Digits are ASCII 0 to 9 only. A decimal matches ^\\d*\\.?\\d+$ and must lie in [0, 1]. A percentage matches ^\\d*\\.?\\d+\\s?%$ and must lie in [0, 100]; its value is divided by 100. A match outside its range: out_of_range. Anything else: not_numeric.",
   "cases": [
     {"raw_text": "0.75", "value": 0.75, "reject_reason": null},
     {"raw_text": "  0.75\n", "value": 0.75, "reject_reason": null},
@@ -26,6 +26,8 @@
     {"raw_text": "0,75", "value": null, "reject_reason": "not_numeric"},
     {"raw_text": "75  %", "value": null, "reject_reason": "not_numeric"},
     {"raw_text": "0.7 0.8", "value": null, "reject_reason": "not_numeric"},
-    {"raw_text": "seventy-five percent", "value": null, "reject_reason": "not_numeric"}
+    {"raw_text": "seventy-five percent", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "\u0660.\u0667\u0665", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "\uff17\uff15%", "value": null, "reject_reason": "not_numeric"}
   ]
 }
