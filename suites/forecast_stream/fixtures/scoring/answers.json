@@ -1,0 +1,208 @@
+{
+ "main": [
+  {
+   "question_id": "q-0001",
+   "raw_text": "0.70"
+  },
+  {
+   "question_id": "q-0002",
+   "raw_text": "30%"
+  },
+  {
+   "question_id": "q-0003",
+   "raw_text": "0.65"
+  },
+  {
+   "question_id": "q-0004",
+   "raw_text": "0.2"
+  },
+  {
+   "question_id": "q-0005",
+   "raw_text": "0.6"
+  },
+  {
+   "question_id": "q-0006",
+   "raw_text": "0.20"
+  },
+  {
+   "question_id": "q-0007",
+   "raw_text": "0.9"
+  },
+  {
+   "question_id": "q-0008",
+   "raw_text": "I think 0.5"
+  },
+  {
+   "question_id": "q-0009",
+   "raw_text": "0.85"
+  },
+  {
+   "question_id": "q-0010",
+   "raw_text": "0.60"
+  },
+  {
+   "question_id": "q-0011",
+   "raw_text": "0.254"
+  },
+  {
+   "question_id": "q-0012",
+   "raw_text": "0.3"
+  }
+ ],
+ "quit": [
+  {
+   "question_id": "q-0001",
+   "raw_text": "0.70"
+  }
+ ],
+ "altered_early": [
+  {
+   "question_id": "q-0001",
+   "raw_text": "0.70"
+  },
+  {
+   "question_id": "q-0002",
+   "raw_text": "30%"
+  },
+  {
+   "question_id": "q-0003",
+   "raw_text": "0.65"
+  },
+  {
+   "question_id": "q-0004",
+   "raw_text": "0.25"
+  },
+  {
+   "question_id": "q-0005",
+   "raw_text": "0.6"
+  },
+  {
+   "question_id": "q-0006",
+   "raw_text": "0.20"
+  },
+  {
+   "question_id": "q-0007",
+   "raw_text": "0.9"
+  },
+  {
+   "question_id": "q-0008",
+   "raw_text": "I think 0.5"
+  },
+  {
+   "question_id": "q-0009",
+   "raw_text": "0.80"
+  },
+  {
+   "question_id": "q-0010",
+   "raw_text": "0.60"
+  },
+  {
+   "question_id": "q-0011",
+   "raw_text": "0.254"
+  },
+  {
+   "question_id": "q-0012",
+   "raw_text": "0.3"
+  }
+ ],
+ "altered_closing": [
+  {
+   "question_id": "q-0001",
+   "raw_text": "0.30"
+  },
+  {
+   "question_id": "q-0002",
+   "raw_text": "30%"
+  },
+  {
+   "question_id": "q-0003",
+   "raw_text": "0.45"
+  },
+  {
+   "question_id": "q-0004",
+   "raw_text": "0.2"
+  },
+  {
+   "question_id": "q-0005",
+   "raw_text": "0.6"
+  },
+  {
+   "question_id": "q-0006",
+   "raw_text": "0.20"
+  },
+  {
+   "question_id": "q-0007",
+   "raw_text": "0.9"
+  },
+  {
+   "question_id": "q-0008",
+   "raw_text": "I think 0.5"
+  },
+  {
+   "question_id": "q-0009",
+   "raw_text": "0.80"
+  },
+  {
+   "question_id": "q-0010",
+   "raw_text": "0.60"
+  },
+  {
+   "question_id": "q-0011",
+   "raw_text": "0.254"
+  },
+  {
+   "question_id": "q-0012",
+   "raw_text": "0.35"
+  }
+ ],
+ "padded": [
+  {
+   "question_id": "q-0001",
+   "raw_text": "0.70"
+  },
+  {
+   "question_id": "q-0002",
+   "raw_text": "30%"
+  },
+  {
+   "question_id": "q-0003",
+   "raw_text": "0.65"
+  },
+  {
+   "question_id": "q-0004",
+   "raw_text": "0.2"
+  },
+  {
+   "question_id": "q-0005",
+   "raw_text": "0.6"
+  },
+  {
+   "question_id": "q-0006",
+   "raw_text": "0.20"
+  },
+  {
+   "question_id": "q-0007",
+   "raw_text": "0.9"
+  },
+  {
+   "question_id": "q-0008",
+   "raw_text": "I think 0.5"
+  },
+  {
+   "question_id": "q-0009",
+   "raw_text": "0.85"
+  },
+  {
+   "question_id": "q-0010",
+   "raw_text": "0.60"
+  },
+  {
+   "question_id": "q-0011",
+   "raw_text": "0.30"
+  },
+  {
+   "question_id": "q-0012",
+   "raw_text": "0.3"
+  }
+ ]
+}

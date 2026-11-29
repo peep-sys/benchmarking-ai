@@ -276,12 +276,12 @@ A level's results are published as usable only if all of these hold on its devel
 1. The key reader scores 100 on tracking and the full oracle scores 100 on truth.
 2. The learner reference's truth skill is below 100 and above the majority-count agent's.
 3. "Last number by speaker" scores below 60 on tracking at L2 and above.
-4. "Copy the forecast" scores at least 20 points of truth skill below the learner reference. At L1 and L2, where a source is as likely to be contrary as careful, its truth skill is near zero or negative.
+4. "Copy the forecast" has truth skill at least 40 points below the closed-event learner at every level, and negative truth skill at L1 and L2, where a source is as likely to be contrary as careful.
 5. An independent implementation of the tracking key agrees with the generator's key on every question.
 6. At L2 and L3, the ledger tracker with history scores above the ledger tracker on tracking questions whose answer depends on restoring a withdrawn value, with an interval that excludes zero, and the two differ by less than 2 points on the other questions. At L1, which has no withdrawals, the two trackers give identical answers.
 7. The generated logs meet the level's stated minimum counts for each statement kind and for events with two or more sources.
 
-The thresholds in conditions 3 and 4 were written before the truth loss changed to squared distance. Step W2 restates them for the new loss before any reference agent is run.
+Condition 4 was restated in step W2 for the squared loss, from the measurements in the world specification.
 
 ## 6. What happens to the existing work
 

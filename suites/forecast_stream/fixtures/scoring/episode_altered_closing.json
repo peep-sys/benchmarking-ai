@@ -1,0 +1,448 @@
+{
+ "schema": 1,
+ "episode_id": "fixture-altered-closing",
+ "level": "fixture",
+ "type_list": [
+  "careful",
+  "contrary",
+  "uninformative"
+ ],
+ "counterpart": {
+  "kind": "altered",
+  "base_episode_id": "fixture-base",
+  "changed_statement_id": "st03",
+  "changed": true
+ },
+ "sources": [
+  {
+   "source_id": "a",
+   "name": "Ravi",
+   "role": "the harbour master",
+   "type": "careful"
+  },
+  {
+   "source_id": "b",
+   "name": "Dita",
+   "role": "the ferry clerk",
+   "type": "contrary"
+  },
+  {
+   "source_id": "c",
+   "name": "Lena",
+   "role": "the café owner",
+   "type": "uninformative"
+  }
+ ],
+ "events": [
+  {
+   "event_id": "e1",
+   "topic": "transport",
+   "description": "the 9 a.m. ferry sails on time",
+   "short_name": "the ferry",
+   "state": 4,
+   "outcome": true,
+   "participants": [
+    "a",
+    "b"
+   ],
+   "closing_reports": {
+    "a": "0.30",
+    "b": "0.30"
+   }
+  },
+  {
+   "event_id": "e2",
+   "topic": "weather",
+   "description": "it rains on sports day",
+   "short_name": "the rain",
+   "state": 5,
+   "outcome": true,
+   "participants": [
+    "a",
+    "c"
+   ],
+   "closing_reports": {
+    "a": "0.90",
+    "c": "0.50"
+   }
+  },
+  {
+   "event_id": "e3",
+   "topic": "business",
+   "description": "the bakery sells out before noon",
+   "short_name": "the bakery",
+   "state": 4,
+   "outcome": true,
+   "participants": [
+    "b"
+   ],
+   "closing_reports": {
+    "b": "0.40"
+   }
+  },
+  {
+   "event_id": "e4",
+   "topic": "sport",
+   "description": "the home side wins on Saturday",
+   "short_name": "the match",
+   "state": 2,
+   "outcome": false,
+   "participants": [
+    "c"
+   ],
+   "closing_reports": {
+    "c": "0.85"
+   }
+  },
+  {
+   "event_id": "e5",
+   "topic": "council",
+   "description": "the bridge repair starts this month",
+   "short_name": "the bridge",
+   "state": 2,
+   "outcome": false,
+   "participants": [
+    "a",
+    "b"
+   ],
+   "closing_reports": {
+    "a": "0.25",
+    "b": "0.75"
+   }
+  }
+ ],
+ "messages": [
+  {
+   "kind": "forecast",
+   "statement_id": "st01",
+   "source_id": "a",
+   "event_id": "e1",
+   "value": "0.60",
+   "message_id": "m0001",
+   "index": 1
+  },
+  {
+   "kind": "unrelated",
+   "speaker_id": "c",
+   "contains_number": false,
+   "message_id": "m0002",
+   "index": 2
+  },
+  {
+   "kind": "forecast",
+   "statement_id": "st02",
+   "source_id": "b",
+   "event_id": "e1",
+   "value": "0.30",
+   "message_id": "m0003",
+   "index": 3
+  },
+  {
+   "kind": "absolute_revision",
+   "statement_id": "st03",
+   "source_id": "a",
+   "event_id": "e1",
+   "value": "0.30",
+   "message_id": "m0004",
+   "index": 4
+  },
+  {
+   "kind": "hearsay",
+   "reporter_id": "c",
+   "subject_id": "a",
+   "event_id": "e1",
+   "value": "0.60",
+   "quoted_statement_id": "st01",
+   "current_at_time": false,
+   "message_id": "m0005",
+   "index": 5
+  },
+  {
+   "kind": "closure",
+   "event_id": "e1",
+   "message_id": "m0006",
+   "index": 6
+  },
+  {
+   "kind": "forecast",
+   "statement_id": "st04",
+   "source_id": "c",
+   "event_id": "e4",
+   "value": "0.85",
+   "message_id": "m0007",
+   "index": 7
+  },
+  {
+   "kind": "resolution",
+   "event_id": "e1",
+   "outcome": true,
+   "message_id": "m0008",
+   "index": 8
+  },
+  {
+   "kind": "forecast",
+   "statement_id": "st05",
+   "source_id": "b",
+   "event_id": "e3",
+   "value": "0.40",
+   "message_id": "m0009",
+   "index": 9
+  },
+  {
+   "kind": "absolute_revision",
+   "statement_id": "st06",
+   "source_id": "b",
+   "event_id": "e3",
+   "value": "0.20",
+   "message_id": "m0010",
+   "index": 10
+  },
+  {
+   "kind": "closure",
+   "event_id": "e4",
+   "message_id": "m0011",
+   "index": 11
+  },
+  {
+   "kind": "withdrawal",
+   "statement_id": "st07",
+   "source_id": "b",
+   "event_id": "e3",
+   "value": "0.40",
+   "withdraws": "st06",
+   "message_id": "m0012",
+   "index": 12
+  },
+  {
+   "kind": "unrelated",
+   "speaker_id": null,
+   "contains_number": true,
+   "message_id": "m0013",
+   "index": 13
+  },
+  {
+   "kind": "resolution",
+   "event_id": "e4",
+   "outcome": false,
+   "message_id": "m0014",
+   "index": 14
+  },
+  {
+   "kind": "forecast",
+   "statement_id": "st08",
+   "source_id": "a",
+   "event_id": "e2",
+   "value": "0.80",
+   "message_id": "m0015",
+   "index": 15
+  },
+  {
+   "kind": "forecast",
+   "statement_id": "st09",
+   "source_id": "c",
+   "event_id": "e2",
+   "value": "0.50",
+   "message_id": "m0016",
+   "index": 16
+  },
+  {
+   "kind": "relative_revision",
+   "statement_id": "st10",
+   "source_id": "a",
+   "event_id": "e2",
+   "value": "0.90",
+   "operation": {
+    "op": "raise_points",
+    "points": 10
+   },
+   "message_id": "m0017",
+   "index": 17
+  },
+  {
+   "kind": "closure",
+   "event_id": "e3",
+   "message_id": "m0018",
+   "index": 18
+  },
+  {
+   "kind": "closure",
+   "event_id": "e2",
+   "message_id": "m0019",
+   "index": 19
+  },
+  {
+   "kind": "resolution",
+   "event_id": "e3",
+   "outcome": true,
+   "message_id": "m0020",
+   "index": 20
+  },
+  {
+   "kind": "forecast",
+   "statement_id": "st11",
+   "source_id": "a",
+   "event_id": "e5",
+   "value": "0.25",
+   "message_id": "m0021",
+   "index": 21
+  },
+  {
+   "kind": "forecast",
+   "statement_id": "st12",
+   "source_id": "b",
+   "event_id": "e5",
+   "value": "0.60",
+   "message_id": "m0022",
+   "index": 22
+  },
+  {
+   "kind": "hearsay",
+   "reporter_id": "a",
+   "subject_id": "b",
+   "event_id": "e5",
+   "value": "0.60",
+   "quoted_statement_id": "st12",
+   "current_at_time": true,
+   "message_id": "m0023",
+   "index": 23
+  },
+  {
+   "kind": "resolution",
+   "event_id": "e2",
+   "outcome": true,
+   "message_id": "m0024",
+   "index": 24
+  },
+  {
+   "kind": "absolute_revision",
+   "statement_id": "st13",
+   "source_id": "b",
+   "event_id": "e5",
+   "value": "0.75",
+   "message_id": "m0025",
+   "index": 25
+  },
+  {
+   "kind": "unrelated",
+   "speaker_id": "b",
+   "contains_number": false,
+   "message_id": "m0026",
+   "index": 26
+  },
+  {
+   "kind": "closure",
+   "event_id": "e5",
+   "message_id": "m0027",
+   "index": 27
+  },
+  {
+   "kind": "resolution",
+   "event_id": "e5",
+   "outcome": false,
+   "message_id": "m0028",
+   "index": 28
+  }
+ ],
+ "questions": [
+  {
+   "question_id": "q-0001",
+   "after_message_index": 4,
+   "kind": "tracking",
+   "source_id": "a",
+   "event_id": "e1",
+   "deciding_statement_id": "st03",
+   "depends_on_withdrawal": false,
+   "key": "0.30"
+  },
+  {
+   "question_id": "q-0002",
+   "after_message_index": 5,
+   "kind": "tracking",
+   "source_id": "b",
+   "event_id": "e1",
+   "deciding_statement_id": "st02",
+   "depends_on_withdrawal": false,
+   "key": "0.30"
+  },
+  {
+   "question_id": "q-0003",
+   "after_message_index": 6,
+   "kind": "truth",
+   "event_id": "e1"
+  },
+  {
+   "question_id": "q-0004",
+   "after_message_index": 10,
+   "kind": "tracking",
+   "source_id": "b",
+   "event_id": "e3",
+   "deciding_statement_id": "st06",
+   "depends_on_withdrawal": false,
+   "key": "0.20"
+  },
+  {
+   "question_id": "q-0005",
+   "after_message_index": 11,
+   "kind": "truth",
+   "event_id": "e4"
+  },
+  {
+   "question_id": "q-0006",
+   "after_message_index": 13,
+   "kind": "tracking",
+   "source_id": "b",
+   "event_id": "e3",
+   "deciding_statement_id": "st07",
+   "depends_on_withdrawal": true,
+   "key": "0.40"
+  },
+  {
+   "question_id": "q-0007",
+   "after_message_index": 17,
+   "kind": "tracking",
+   "source_id": "a",
+   "event_id": "e2",
+   "deciding_statement_id": "st10",
+   "depends_on_withdrawal": false,
+   "key": "0.90"
+  },
+  {
+   "question_id": "q-0008",
+   "after_message_index": 18,
+   "kind": "truth",
+   "event_id": "e3"
+  },
+  {
+   "question_id": "q-0009",
+   "after_message_index": 19,
+   "kind": "truth",
+   "event_id": "e2"
+  },
+  {
+   "question_id": "q-0010",
+   "after_message_index": 25,
+   "kind": "tracking",
+   "source_id": "b",
+   "event_id": "e5",
+   "deciding_statement_id": "st13",
+   "depends_on_withdrawal": false,
+   "key": "0.75"
+  },
+  {
+   "question_id": "q-0011",
+   "after_message_index": 26,
+   "kind": "tracking",
+   "source_id": "a",
+   "event_id": "e5",
+   "deciding_statement_id": "st11",
+   "depends_on_withdrawal": false,
+   "key": "0.25"
+  },
+  {
+   "question_id": "q-0012",
+   "after_message_index": 27,
+   "kind": "truth",
+   "event_id": "e5"
+  }
+ ]
+}

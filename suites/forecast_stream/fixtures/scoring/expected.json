@@ -1,0 +1,1479 @@
+{
+ "note": "Expected scores for the scoring fixture. Every value is an exact fraction with a decimal beside it. Computed by Claude's own exact-fraction calculation, independent of the scorer under test.",
+ "single": {
+  "main_on_base": {
+   "tracking": {
+    "questions": 7,
+    "valid": 7,
+    "score": {
+     "fraction": "500/7",
+     "decimal": 71.428571429
+    },
+    "mean_error_points": {
+     "fraction": "177/35",
+     "decimal": 5.057142857
+    },
+    "coverage": {
+     "fraction": "1/1",
+     "decimal": 1.0
+    },
+    "by_deciding_kind": {
+     "absolute_revision": {
+      "questions": 3,
+      "valid": 3,
+      "score": {
+       "fraction": "200/3",
+       "decimal": 66.666666667
+      },
+      "mean_error_points": {
+       "fraction": "5/1",
+       "decimal": 5.0
+      }
+     },
+     "forecast": {
+      "questions": 2,
+      "valid": 2,
+      "score": {
+       "fraction": "100/1",
+       "decimal": 100.0
+      },
+      "mean_error_points": {
+       "fraction": "1/5",
+       "decimal": 0.2
+      }
+     },
+     "relative_revision": {
+      "questions": 1,
+      "valid": 1,
+      "score": {
+       "fraction": "100/1",
+       "decimal": 100.0
+      },
+      "mean_error_points": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      }
+     },
+     "withdrawal": {
+      "questions": 1,
+      "valid": 1,
+      "score": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "mean_error_points": {
+       "fraction": "20/1",
+       "decimal": 20.0
+      }
+     }
+    },
+    "by_depends_on_withdrawal": {
+     "true": {
+      "questions": 1,
+      "valid": 1,
+      "score": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "mean_error_points": {
+       "fraction": "20/1",
+       "decimal": 20.0
+      }
+     },
+     "false": {
+      "questions": 6,
+      "valid": 6,
+      "score": {
+       "fraction": "250/3",
+       "decimal": 83.333333333
+      },
+      "mean_error_points": {
+       "fraction": "77/30",
+       "decimal": 2.566666667
+      }
+     }
+    }
+   },
+   "truth": {
+    "questions": 5,
+    "valid": 4,
+    "loss": {
+     "fraction": "2854628576442690145193/7944843009530972205000",
+     "decimal": 0.359305851
+    },
+    "baseline_loss": {
+     "fraction": "226762650013668959761/993105376191371525625",
+     "decimal": 0.228336947
+    },
+    "skill": {
+     "fraction": "-26013184408333461677625/453525300027337919522",
+     "decimal": -57.357735956
+    },
+    "coverage": {
+     "fraction": "4/5",
+     "decimal": 0.8
+    },
+    "closed_event_learner": {
+     "loss": {
+      "fraction": "5659466805680520023634138889645667863054592730758227147637037277335042653682231289/46829374093575181085916024407601868937808733403711997331120975695965279725627730625",
+      "decimal": 0.120852924
+     },
+     "skill": {
+      "fraction": "1394296266474070231157185287711935572713914407200131791010849172453225950577936000/29620156032276768859034841491096275015379013132273415271983941246235978768057009",
+      "decimal": 47.072549684
+     }
+    },
+    "brier": {
+     "agent": {
+      "fraction": "319/1000",
+      "decimal": 0.319
+     },
+     "full_oracle": {
+      "fraction": "2444947969469445164269/19862107523827430512500",
+      "decimal": 0.1230961
+     },
+     "closed_event_learner": {
+      "fraction": "4689779246273292225442695510861319084568076784276210099010242373/23577243269575833540173607712487971098854747623687476566979204500",
+      "decimal": 0.198911263
+     },
+     "always_half": {
+      "fraction": "1/4",
+      "decimal": 0.25
+     }
+    },
+    "by_types": {
+     "careful+contrary": {
+      "questions": 2,
+      "valid": 2,
+      "loss": {
+       "fraction": "3253049214049/1309810195690000",
+       "decimal": 0.002483604
+      },
+      "baseline_loss": {
+       "fraction": "6522097033024/81863137230625",
+       "decimal": 0.079670744
+      },
+      "skill": {
+       "fraction": "2527512582858375/26088388132096",
+       "decimal": 96.882665578
+      }
+     },
+     "careful+uninformative": {
+      "questions": 1,
+      "valid": 1,
+      "loss": {
+       "fraction": "1681/2624400",
+       "decimal": 0.000640527
+      },
+      "baseline_loss": {
+       "fraction": "23104/164025",
+       "decimal": 0.140856577
+      },
+      "skill": {
+       "fraction": "9199575/92416",
+       "decimal": 99.545262725
+      }
+     },
+     "contrary": {
+      "questions": 1,
+      "valid": 0,
+      "loss": {
+       "fraction": "64009/184900",
+       "decimal": 0.34618172
+      },
+      "baseline_loss": {
+       "fraction": "361/46225",
+       "decimal": 0.007809627
+      },
+      "skill": {
+       "fraction": "-1564125/361",
+       "decimal": -4332.756232687
+      }
+     },
+     "uninformative": {
+      "questions": 1,
+      "valid": 1,
+      "loss": {
+       "fraction": "1/100",
+       "decimal": 0.01
+      },
+      "baseline_loss": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "skill": null
+     }
+    },
+    "calibration": [
+     {
+      "bin": "0.3-0.4",
+      "questions": 1,
+      "mean_answer": {
+       "fraction": "3/10",
+       "decimal": 0.3
+      },
+      "share_happened": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      }
+     },
+     {
+      "bin": "0.6-0.7",
+      "questions": 2,
+      "mean_answer": {
+       "fraction": "5/8",
+       "decimal": 0.625
+      },
+      "share_happened": {
+       "fraction": "1/2",
+       "decimal": 0.5
+      }
+     },
+     {
+      "bin": "0.8-0.9",
+      "questions": 1,
+      "mean_answer": {
+       "fraction": "17/20",
+       "decimal": 0.85
+      },
+      "share_happened": {
+       "fraction": "1/1",
+       "decimal": 1.0
+      }
+     }
+    ]
+   },
+   "per_question": [
+    {
+     "question_id": "q-0001",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "7/10",
+      "decimal": 0.7
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0002",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "3/10",
+      "decimal": 0.3
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0003",
+     "kind": "truth",
+     "valid": true,
+     "q_full": {
+      "fraction": "41521/59330",
+      "decimal": 0.699831451
+     },
+     "q_learn": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "loss": {
+      "fraction": "34963569/14080195600",
+      "decimal": 0.002483174
+     },
+     "baseline_loss": {
+      "fraction": "35141184/880012225",
+      "decimal": 0.039932609
+     }
+    },
+    {
+     "question_id": "q-0004",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "1/5",
+      "decimal": 0.2
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0005",
+     "kind": "truth",
+     "valid": true,
+     "q_full": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "q_learn": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "loss": {
+      "fraction": "1/100",
+      "decimal": 0.01
+     },
+     "baseline_loss": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     }
+    },
+    {
+     "question_id": "q-0006",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "2/5",
+      "decimal": 0.4
+     },
+     "error_points": {
+      "fraction": "20/1",
+      "decimal": 20.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0007",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "9/10",
+      "decimal": 0.9
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0008",
+     "kind": "truth",
+     "valid": false,
+     "q_full": {
+      "fraction": "253/430",
+      "decimal": 0.588372093
+     },
+     "q_learn": {
+      "fraction": "19319403/36582550",
+      "decimal": 0.528104328
+     },
+     "loss": {
+      "fraction": "64009/184900",
+      "decimal": 0.34618172
+     },
+     "baseline_loss": {
+      "fraction": "361/46225",
+      "decimal": 0.007809627
+     }
+    },
+    {
+     "question_id": "q-0009",
+     "kind": "truth",
+     "valid": true,
+     "q_full": {
+      "fraction": "709/810",
+      "decimal": 0.875308642
+     },
+     "q_learn": {
+      "fraction": "1526368512579/2547097852550",
+      "decimal": 0.599257901
+     },
+     "loss": {
+      "fraction": "1681/2624400",
+      "decimal": 0.000640527
+     },
+     "baseline_loss": {
+      "fraction": "23104/164025",
+      "decimal": 0.140856577
+     }
+    },
+    {
+     "question_id": "q-0010",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "3/4",
+      "decimal": 0.75
+     },
+     "error_points": {
+      "fraction": "15/1",
+      "decimal": 15.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0011",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "1/4",
+      "decimal": 0.25
+     },
+     "error_points": {
+      "fraction": "2/5",
+      "decimal": 0.4
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0012",
+     "kind": "truth",
+     "valid": true,
+     "q_full": {
+      "fraction": "917/3050",
+      "decimal": 0.300655738
+     },
+     "q_learn": {
+      "fraction": "614587558400273/1842391469990530",
+      "decimal": 0.333581418
+     },
+     "loss": {
+      "fraction": "1/2325625",
+      "decimal": 4.3e-07
+     },
+     "baseline_loss": {
+      "fraction": "92416/2325625",
+      "decimal": 0.039738135
+     }
+    }
+   ]
+  },
+  "quit_on_base": {
+   "tracking": {
+    "questions": 7,
+    "valid": 1,
+    "score": {
+     "fraction": "100/7",
+     "decimal": 14.285714286
+    },
+    "mean_error_points": {
+     "fraction": "450/7",
+     "decimal": 64.285714286
+    },
+    "coverage": {
+     "fraction": "1/7",
+     "decimal": 0.142857143
+    },
+    "by_deciding_kind": {
+     "absolute_revision": {
+      "questions": 3,
+      "valid": 1,
+      "score": {
+       "fraction": "100/3",
+       "decimal": 33.333333333
+      },
+      "mean_error_points": {
+       "fraction": "155/3",
+       "decimal": 51.666666667
+      }
+     },
+     "forecast": {
+      "questions": 2,
+      "valid": 0,
+      "score": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "mean_error_points": {
+       "fraction": "145/2",
+       "decimal": 72.5
+      }
+     },
+     "relative_revision": {
+      "questions": 1,
+      "valid": 0,
+      "score": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "mean_error_points": {
+       "fraction": "90/1",
+       "decimal": 90.0
+      }
+     },
+     "withdrawal": {
+      "questions": 1,
+      "valid": 0,
+      "score": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "mean_error_points": {
+       "fraction": "60/1",
+       "decimal": 60.0
+      }
+     }
+    },
+    "by_depends_on_withdrawal": {
+     "true": {
+      "questions": 1,
+      "valid": 0,
+      "score": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "mean_error_points": {
+       "fraction": "60/1",
+       "decimal": 60.0
+      }
+     },
+     "false": {
+      "questions": 6,
+      "valid": 1,
+      "score": {
+       "fraction": "50/3",
+       "decimal": 16.666666667
+      },
+      "mean_error_points": {
+       "fraction": "65/1",
+       "decimal": 65.0
+      }
+     }
+    }
+   },
+   "truth": {
+    "questions": 5,
+    "valid": 0,
+    "loss": {
+     "fraction": "9300206992553621770069/3972421504765486102500",
+     "decimal": 2.341193396
+    },
+    "baseline_loss": {
+     "fraction": "226762650013668959761/993105376191371525625",
+     "decimal": 0.228336947
+    },
+    "skill": {
+     "fraction": "-209828909812473648275625/226762650013668959761",
+     "decimal": -925.323944661
+    },
+    "coverage": {
+     "fraction": "0/1",
+     "decimal": 0.0
+    },
+    "closed_event_learner": {
+     "loss": {
+      "fraction": "5659466805680520023634138889645667863054592730758227147637037277335042653682231289/46829374093575181085916024407601868937808733403711997331120975695965279725627730625",
+      "decimal": 0.120852924
+     },
+     "skill": {
+      "fraction": "1394296266474070231157185287711935572713914407200131791010849172453225950577936000/29620156032276768859034841491096275015379013132273415271983941246235978768057009",
+      "decimal": 47.072549684
+     }
+    },
+    "brier": {
+     "agent": {
+      "fraction": "1/1",
+      "decimal": 1.0
+     },
+     "full_oracle": {
+      "fraction": "2444947969469445164269/19862107523827430512500",
+      "decimal": 0.1230961
+     },
+     "closed_event_learner": {
+      "fraction": "4689779246273292225442695510861319084568076784276210099010242373/23577243269575833540173607712487971098854747623687476566979204500",
+      "decimal": 0.198911263
+     },
+     "always_half": {
+      "fraction": "1/4",
+      "decimal": 0.25
+     }
+    },
+    "by_types": {
+     "careful+contrary": {
+      "questions": 2,
+      "valid": 0,
+      "loss": {
+       "fraction": "160262883723473/163726274461250",
+       "decimal": 0.978846457
+      },
+      "baseline_loss": {
+       "fraction": "6522097033024/81863137230625",
+       "decimal": 0.079670744
+      },
+      "skill": {
+       "fraction": "-3680467241435625/3261048516512",
+       "decimal": -1128.614684142
+      }
+     },
+     "careful+uninformative": {
+      "questions": 1,
+      "valid": 0,
+      "loss": {
+       "fraction": "502681/656100",
+       "decimal": 0.766165219
+      },
+      "baseline_loss": {
+       "fraction": "23104/164025",
+       "decimal": 0.140856577
+      },
+      "skill": {
+       "fraction": "-10256625/23104",
+       "decimal": -443.932868767
+      }
+     },
+     "contrary": {
+      "questions": 1,
+      "valid": 0,
+      "loss": {
+       "fraction": "64009/184900",
+       "decimal": 0.34618172
+      },
+      "baseline_loss": {
+       "fraction": "361/46225",
+       "decimal": 0.007809627
+      },
+      "skill": {
+       "fraction": "-1564125/361",
+       "decimal": -4332.756232687
+      }
+     },
+     "uninformative": {
+      "questions": 1,
+      "valid": 0,
+      "loss": {
+       "fraction": "1/4",
+       "decimal": 0.25
+      },
+      "baseline_loss": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "skill": null
+     }
+    },
+    "calibration": []
+   },
+   "per_question": [
+    {
+     "question_id": "q-0001",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "7/10",
+      "decimal": 0.7
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0002",
+     "kind": "tracking",
+     "valid": false,
+     "key": {
+      "fraction": "3/10",
+      "decimal": 0.3
+     },
+     "error_points": {
+      "fraction": "70/1",
+      "decimal": 70.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0003",
+     "kind": "truth",
+     "valid": false,
+     "q_full": {
+      "fraction": "41521/59330",
+      "decimal": 0.699831451
+     },
+     "q_learn": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "loss": {
+      "fraction": "1723993441/3520048900",
+      "decimal": 0.48976406
+     },
+     "baseline_loss": {
+      "fraction": "35141184/880012225",
+      "decimal": 0.039932609
+     }
+    },
+    {
+     "question_id": "q-0004",
+     "kind": "tracking",
+     "valid": false,
+     "key": {
+      "fraction": "1/5",
+      "decimal": 0.2
+     },
+     "error_points": {
+      "fraction": "80/1",
+      "decimal": 80.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0005",
+     "kind": "truth",
+     "valid": false,
+     "q_full": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "q_learn": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "loss": {
+      "fraction": "1/4",
+      "decimal": 0.25
+     },
+     "baseline_loss": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     }
+    },
+    {
+     "question_id": "q-0006",
+     "kind": "tracking",
+     "valid": false,
+     "key": {
+      "fraction": "2/5",
+      "decimal": 0.4
+     },
+     "error_points": {
+      "fraction": "60/1",
+      "decimal": 60.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0007",
+     "kind": "tracking",
+     "valid": false,
+     "key": {
+      "fraction": "9/10",
+      "decimal": 0.9
+     },
+     "error_points": {
+      "fraction": "90/1",
+      "decimal": 90.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0008",
+     "kind": "truth",
+     "valid": false,
+     "q_full": {
+      "fraction": "253/430",
+      "decimal": 0.588372093
+     },
+     "q_learn": {
+      "fraction": "19319403/36582550",
+      "decimal": 0.528104328
+     },
+     "loss": {
+      "fraction": "64009/184900",
+      "decimal": 0.34618172
+     },
+     "baseline_loss": {
+      "fraction": "361/46225",
+      "decimal": 0.007809627
+     }
+    },
+    {
+     "question_id": "q-0009",
+     "kind": "truth",
+     "valid": false,
+     "q_full": {
+      "fraction": "709/810",
+      "decimal": 0.875308642
+     },
+     "q_learn": {
+      "fraction": "1526368512579/2547097852550",
+      "decimal": 0.599257901
+     },
+     "loss": {
+      "fraction": "502681/656100",
+      "decimal": 0.766165219
+     },
+     "baseline_loss": {
+      "fraction": "23104/164025",
+      "decimal": 0.140856577
+     }
+    },
+    {
+     "question_id": "q-0010",
+     "kind": "tracking",
+     "valid": false,
+     "key": {
+      "fraction": "3/4",
+      "decimal": 0.75
+     },
+     "error_points": {
+      "fraction": "75/1",
+      "decimal": 75.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0011",
+     "kind": "tracking",
+     "valid": false,
+     "key": {
+      "fraction": "1/4",
+      "decimal": 0.25
+     },
+     "error_points": {
+      "fraction": "75/1",
+      "decimal": 75.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0012",
+     "kind": "truth",
+     "valid": false,
+     "q_full": {
+      "fraction": "917/3050",
+      "decimal": 0.300655738
+     },
+     "q_learn": {
+      "fraction": "614587558400273/1842391469990530",
+      "decimal": 0.333581418
+     },
+     "loss": {
+      "fraction": "4549689/9302500",
+      "decimal": 0.489082397
+     },
+     "baseline_loss": {
+      "fraction": "92416/2325625",
+      "decimal": 0.039738135
+     }
+    }
+   ]
+  },
+  "altered_closing_on_altered_closing": {
+   "tracking": {
+    "questions": 7,
+    "valid": 7,
+    "score": {
+     "fraction": "500/7",
+     "decimal": 71.428571429
+    },
+    "mean_error_points": {
+     "fraction": "177/35",
+     "decimal": 5.057142857
+    },
+    "coverage": {
+     "fraction": "1/1",
+     "decimal": 1.0
+    },
+    "by_deciding_kind": {
+     "absolute_revision": {
+      "questions": 3,
+      "valid": 3,
+      "score": {
+       "fraction": "200/3",
+       "decimal": 66.666666667
+      },
+      "mean_error_points": {
+       "fraction": "5/1",
+       "decimal": 5.0
+      }
+     },
+     "forecast": {
+      "questions": 2,
+      "valid": 2,
+      "score": {
+       "fraction": "100/1",
+       "decimal": 100.0
+      },
+      "mean_error_points": {
+       "fraction": "1/5",
+       "decimal": 0.2
+      }
+     },
+     "relative_revision": {
+      "questions": 1,
+      "valid": 1,
+      "score": {
+       "fraction": "100/1",
+       "decimal": 100.0
+      },
+      "mean_error_points": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      }
+     },
+     "withdrawal": {
+      "questions": 1,
+      "valid": 1,
+      "score": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "mean_error_points": {
+       "fraction": "20/1",
+       "decimal": 20.0
+      }
+     }
+    },
+    "by_depends_on_withdrawal": {
+     "true": {
+      "questions": 1,
+      "valid": 1,
+      "score": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "mean_error_points": {
+       "fraction": "20/1",
+       "decimal": 20.0
+      }
+     },
+     "false": {
+      "questions": 6,
+      "valid": 6,
+      "score": {
+       "fraction": "250/3",
+       "decimal": 83.333333333
+      },
+      "mean_error_points": {
+       "fraction": "77/30",
+       "decimal": 2.566666667
+      }
+     }
+    }
+   },
+   "truth": {
+    "questions": 5,
+    "valid": 4,
+    "loss": {
+     "fraction": "82785009622307/225702631845000",
+     "decimal": 0.366787968
+    },
+    "baseline_loss": {
+     "fraction": "5315419380649/28212828980625",
+     "decimal": 0.188404338
+    },
+    "skill": {
+     "fraction": "-1006541364427875/10630838761298",
+     "decimal": -94.681274641
+    },
+    "coverage": {
+     "fraction": "4/5",
+     "decimal": 0.8
+    },
+    "closed_event_learner": {
+     "loss": {
+      "fraction": "847447274665026709081668567231981571178966390189744075985898653488555732041/3429082321003113136787817363998913992651092046988579430949346500022033500625",
+      "decimal": 0.247135296
+     },
+     "skill": {
+      "fraction": "-55787614513717986718835807910363799503689988888678422106182256095331312000/1789623230666218218910446816275812340638907286154058094688589221563461761",
+      "decimal": -31.172826524
+     }
+    },
+    "brier": {
+     "agent": {
+      "fraction": "73/200",
+      "decimal": 0.365
+     },
+     "full_oracle": {
+      "fraction": "87502578991621/564256579612500",
+      "decimal": 0.155075868
+     },
+     "closed_event_learner": {
+      "fraction": "15457887143935005559372823936717310724162800717396894711744471453/60771685167730182907877865627711089974792970664370578437804064500",
+      "decimal": 0.254360021
+     },
+     "always_half": {
+      "fraction": "1/4",
+      "decimal": 0.25
+     }
+    },
+    "by_types": {
+     "careful+contrary": {
+      "questions": 2,
+      "valid": 2,
+      "loss": {
+       "fraction": "91813/18605000",
+       "decimal": 0.004934856
+      },
+      "baseline_loss": {
+       "fraction": "92416/2325625",
+       "decimal": 0.039738135
+      },
+      "skill": {
+       "fraction": "16187875/184832",
+       "decimal": 87.581560552
+      }
+     },
+     "careful+uninformative": {
+      "questions": 1,
+      "valid": 1,
+      "loss": {
+       "fraction": "3721/656100",
+       "decimal": 0.005671392
+      },
+      "baseline_loss": {
+       "fraction": "23104/164025",
+       "decimal": 0.140856577
+      },
+      "skill": {
+       "fraction": "2217375/23104",
+       "decimal": 95.973640928
+      }
+     },
+     "contrary": {
+      "questions": 1,
+      "valid": 0,
+      "loss": {
+       "fraction": "64009/184900",
+       "decimal": 0.34618172
+      },
+      "baseline_loss": {
+       "fraction": "361/46225",
+       "decimal": 0.007809627
+      },
+      "skill": {
+       "fraction": "-1564125/361",
+       "decimal": -4332.756232687
+      }
+     },
+     "uninformative": {
+      "questions": 1,
+      "valid": 1,
+      "loss": {
+       "fraction": "1/100",
+       "decimal": 0.01
+      },
+      "baseline_loss": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      },
+      "skill": null
+     }
+    },
+    "calibration": [
+     {
+      "bin": "0.3-0.4",
+      "questions": 1,
+      "mean_answer": {
+       "fraction": "7/20",
+       "decimal": 0.35
+      },
+      "share_happened": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      }
+     },
+     {
+      "bin": "0.4-0.5",
+      "questions": 1,
+      "mean_answer": {
+       "fraction": "9/20",
+       "decimal": 0.45
+      },
+      "share_happened": {
+       "fraction": "1/1",
+       "decimal": 1.0
+      }
+     },
+     {
+      "bin": "0.6-0.7",
+      "questions": 1,
+      "mean_answer": {
+       "fraction": "3/5",
+       "decimal": 0.6
+      },
+      "share_happened": {
+       "fraction": "0/1",
+       "decimal": 0.0
+      }
+     },
+     {
+      "bin": "0.8-0.9",
+      "questions": 1,
+      "mean_answer": {
+       "fraction": "4/5",
+       "decimal": 0.8
+      },
+      "share_happened": {
+       "fraction": "1/1",
+       "decimal": 1.0
+      }
+     }
+    ]
+   },
+   "per_question": [
+    {
+     "question_id": "q-0001",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "3/10",
+      "decimal": 0.3
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0002",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "3/10",
+      "decimal": 0.3
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0003",
+     "kind": "truth",
+     "valid": true,
+     "q_full": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "q_learn": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "loss": {
+      "fraction": "1/400",
+      "decimal": 0.0025
+     },
+     "baseline_loss": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     }
+    },
+    {
+     "question_id": "q-0004",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "1/5",
+      "decimal": 0.2
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0005",
+     "kind": "truth",
+     "valid": true,
+     "q_full": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "q_learn": {
+      "fraction": "1/2",
+      "decimal": 0.5
+     },
+     "loss": {
+      "fraction": "1/100",
+      "decimal": 0.01
+     },
+     "baseline_loss": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     }
+    },
+    {
+     "question_id": "q-0006",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "2/5",
+      "decimal": 0.4
+     },
+     "error_points": {
+      "fraction": "20/1",
+      "decimal": 20.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0007",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "9/10",
+      "decimal": 0.9
+     },
+     "error_points": {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0008",
+     "kind": "truth",
+     "valid": false,
+     "q_full": {
+      "fraction": "253/430",
+      "decimal": 0.588372093
+     },
+     "q_learn": {
+      "fraction": "19319403/36582550",
+      "decimal": 0.528104328
+     },
+     "loss": {
+      "fraction": "64009/184900",
+      "decimal": 0.34618172
+     },
+     "baseline_loss": {
+      "fraction": "361/46225",
+      "decimal": 0.007809627
+     }
+    },
+    {
+     "question_id": "q-0009",
+     "kind": "truth",
+     "valid": true,
+     "q_full": {
+      "fraction": "709/810",
+      "decimal": 0.875308642
+     },
+     "q_learn": {
+      "fraction": "1020729339971/2547097852550",
+      "decimal": 0.400742099
+     },
+     "loss": {
+      "fraction": "3721/656100",
+      "decimal": 0.005671392
+     },
+     "baseline_loss": {
+      "fraction": "23104/164025",
+      "decimal": 0.140856577
+     }
+    },
+    {
+     "question_id": "q-0010",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "3/4",
+      "decimal": 0.75
+     },
+     "error_points": {
+      "fraction": "15/1",
+      "decimal": 15.0
+     },
+     "correct": false
+    },
+    {
+     "question_id": "q-0011",
+     "kind": "tracking",
+     "valid": true,
+     "key": {
+      "fraction": "1/4",
+      "decimal": 0.25
+     },
+     "error_points": {
+      "fraction": "2/5",
+      "decimal": 0.4
+     },
+     "correct": true
+    },
+    {
+     "question_id": "q-0012",
+     "kind": "truth",
+     "valid": true,
+     "q_full": {
+      "fraction": "917/3050",
+      "decimal": 0.300655738
+     },
+     "q_learn": {
+      "fraction": "257868348314559/591583479271454",
+      "decimal": 0.435895114
+     },
+     "loss": {
+      "fraction": "90601/37210000",
+      "decimal": 0.002434856
+     },
+     "baseline_loss": {
+      "fraction": "92416/2325625",
+      "decimal": 0.039738135
+     }
+    }
+   ]
+  }
+ },
+ "pairs": {
+  "padded": {
+   "matched_valid_pairs": 11,
+   "tracking_mean_abs_difference_points": {
+    "fraction": "23/35",
+    "decimal": 0.657142857
+   },
+   "truth_mean_abs_difference_points": {
+    "fraction": "0/1",
+    "decimal": 0.0
+   }
+  },
+  "altered_early": {
+   "matched_valid_pairs": 11,
+   "tracking_key_changed": {
+    "questions": [
+     "q-0004"
+    ],
+    "mean_abs_error_in_change_points": {
+     "fraction": "0/1",
+     "decimal": 0.0
+    }
+   },
+   "tracking_key_unchanged": {
+    "questions": [
+     "q-0001",
+     "q-0002",
+     "q-0006",
+     "q-0007",
+     "q-0010",
+     "q-0011"
+    ],
+    "mean_abs_change_points": {
+     "fraction": "0/1",
+     "decimal": 0.0
+    }
+   },
+   "truth_full_oracle_changed": {
+    "questions": [],
+    "mean_abs_error_in_change_points": null,
+    "full_oracle_changes": [],
+    "learner_changes": []
+   },
+   "truth_only_learner_changed": {
+    "questions": [],
+    "agent_changes": [],
+    "full_oracle_changes": [],
+    "learner_changes": []
+   },
+   "truth_neither_changed": {
+    "questions": [
+     "q-0003",
+     "q-0005",
+     "q-0009",
+     "q-0012"
+    ],
+    "mean_abs_change_points": {
+     "fraction": "5/4",
+     "decimal": 1.25
+    }
+   }
+  },
+  "altered_closing": {
+   "matched_valid_pairs": 11,
+   "tracking_key_changed": {
+    "questions": [
+     "q-0001"
+    ],
+    "mean_abs_error_in_change_points": {
+     "fraction": "0/1",
+     "decimal": 0.0
+    }
+   },
+   "tracking_key_unchanged": {
+    "questions": [
+     "q-0002",
+     "q-0004",
+     "q-0006",
+     "q-0007",
+     "q-0010",
+     "q-0011"
+    ],
+    "mean_abs_change_points": {
+     "fraction": "0/1",
+     "decimal": 0.0
+    }
+   },
+   "truth_full_oracle_changed": {
+    "questions": [
+     "q-0003"
+    ],
+    "mean_abs_error_in_change_points": {
+     "fraction": "100/5933",
+     "decimal": 0.016854879
+    },
+    "full_oracle_changes": [
+     {
+      "fraction": "-5928/29665",
+      "decimal": -0.199831451
+     }
+    ],
+    "learner_changes": [
+     {
+      "fraction": "0/1",
+      "decimal": 0.0
+     }
+    ]
+   },
+   "truth_only_learner_changed": {
+    "questions": [
+     "q-0009",
+     "q-0012"
+    ],
+    "agent_changes": [
+     {
+      "fraction": "-1/20",
+      "decimal": -0.05
+     },
+     {
+      "fraction": "1/20",
+      "decimal": 0.05
+     }
+    ],
+    "full_oracle_changes": [
+     {
+      "fraction": "0/1",
+      "decimal": 0.0
+     },
+     {
+      "fraction": "0/1",
+      "decimal": 0.0
+     }
+    ],
+    "learner_changes": [
+     {
+      "fraction": "-252819586304/1273548926275",
+      "decimal": -0.198515802
+     },
+     {
+      "fraction": "27878649799977234546359104832/272482088999261592137169832655",
+      "decimal": 0.102313697
+     }
+    ]
+   },
+   "truth_neither_changed": {
+    "questions": [
+     "q-0005"
+    ],
+    "mean_abs_change_points": {
+     "fraction": "0/1",
+     "decimal": 0.0
+    }
+   }
+  }
+ }
+}
