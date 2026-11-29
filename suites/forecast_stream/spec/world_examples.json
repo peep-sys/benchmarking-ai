@@ -1,0 +1,873 @@
+{
+ "note": "Worked examples for spec/world.md. Reports are grid values written as decimals. Fractions are exact.",
+ "tables_in_units_of_1_over_209": {
+  "careful": [
+   [
+    58,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    58
+   ]
+  ],
+  "overconfident": [
+   [
+    134,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    134
+   ]
+  ],
+  "hedger": [
+   [
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1
+   ]
+  ],
+  "contrary": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    58
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    20,
+    39,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    58,
+    77,
+    39,
+    20,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "full_oracle": [
+  {
+   "id": "F-careful",
+   "reports": [
+    "0.70"
+   ],
+   "types": [
+    "careful"
+   ],
+   "q_full": {
+    "fraction": "557/810",
+    "decimal": 0.687654
+   }
+  },
+  {
+   "id": "F-overconfident",
+   "reports": [
+    "0.70"
+   ],
+   "types": [
+    "overconfident"
+   ],
+   "q_full": {
+    "fraction": "79/120",
+    "decimal": 0.658333
+   }
+  },
+  {
+   "id": "F-hedger",
+   "reports": [
+    "0.70"
+   ],
+   "types": [
+    "hedger"
+   ],
+   "q_full": {
+    "fraction": "421/500",
+    "decimal": 0.842
+   }
+  },
+  {
+   "id": "F-contrary",
+   "reports": [
+    "0.70"
+   ],
+   "types": [
+    "contrary"
+   ],
+   "q_full": {
+    "fraction": "253/810",
+    "decimal": 0.312346
+   }
+  },
+  {
+   "id": "F-uninformative",
+   "reports": [
+    "0.70"
+   ],
+   "types": [
+    "uninformative"
+   ],
+   "q_full": {
+    "fraction": "1/2",
+    "decimal": 0.5
+   }
+  },
+  {
+   "id": "F-two-careful-agree",
+   "reports": [
+    "0.70",
+    "0.75"
+   ],
+   "types": [
+    "careful",
+    "careful"
+   ],
+   "q_full": {
+    "fraction": "21039/30070",
+    "decimal": 0.699667
+   }
+  },
+  {
+   "id": "F-careful-contrary",
+   "reports": [
+    "0.70",
+    "0.30"
+   ],
+   "types": [
+    "careful",
+    "contrary"
+   ],
+   "q_full": {
+    "fraction": "41521/59330",
+    "decimal": 0.699831
+   }
+  },
+  {
+   "id": "F-careful-careful-disagree",
+   "reports": [
+    "0.70",
+    "0.30"
+   ],
+   "types": [
+    "careful",
+    "careful"
+   ],
+   "q_full": {
+    "fraction": "1/2",
+    "decimal": 0.5
+   }
+  },
+  {
+   "id": "F-careful-uninformative",
+   "reports": [
+    "0.70",
+    "0.10"
+   ],
+   "types": [
+    "careful",
+    "uninformative"
+   ],
+   "q_full": {
+    "fraction": "557/810",
+    "decimal": 0.687654
+   }
+  },
+  {
+   "id": "F-overconfident-hedger",
+   "reports": [
+    "0.95",
+    "0.60"
+   ],
+   "types": [
+    "overconfident",
+    "hedger"
+   ],
+   "q_full": {
+    "fraction": "24763/27790",
+    "decimal": 0.891076
+   }
+  },
+  {
+   "id": "F-floor",
+   "reports": [
+    "0.50"
+   ],
+   "types": [
+    "contrary"
+   ],
+   "q_full": {
+    "fraction": "1/2",
+    "decimal": 0.5
+   }
+  },
+  {
+   "id": "F-careful-low",
+   "reports": [
+    "0.05"
+   ],
+   "types": [
+    "careful"
+   ],
+   "q_full": {
+    "fraction": "41/310",
+    "decimal": 0.132258
+   }
+  }
+ ],
+ "closed_event_learner": [
+  {
+   "id": "L-empty",
+   "description": "No closed events. One report from a source of unknown type.",
+   "type_list": [
+    "careful",
+    "contrary",
+    "uninformative"
+   ],
+   "sources": [
+    "a",
+    "b",
+    "c"
+   ],
+   "closed_events": [],
+   "target_reports": {
+    "a": "0.70"
+   },
+   "q_learn": {
+    "fraction": "1/2",
+    "decimal": 0.5
+   }
+  },
+  {
+   "id": "L-empty-two",
+   "description": "No closed events. Two opposed reports.",
+   "type_list": [
+    "careful",
+    "contrary",
+    "uninformative"
+   ],
+   "sources": [
+    "a",
+    "b",
+    "c"
+   ],
+   "closed_events": [],
+   "target_reports": {
+    "a": "0.70",
+    "b": "0.30"
+   },
+   "q_learn": {
+    "fraction": "1/2",
+    "decimal": 0.5
+   }
+  },
+  {
+   "id": "L-one-resolved",
+   "description": "One resolved event where a said 0.70, b said 0.30 and the event happened.",
+   "type_list": [
+    "careful",
+    "contrary",
+    "uninformative"
+   ],
+   "sources": [
+    "a",
+    "b",
+    "c"
+   ],
+   "closed_events": [
+    {
+     "reports": {
+      "a": "0.70",
+      "b": "0.30"
+     },
+     "outcome": true
+    }
+   ],
+   "target_reports": {
+    "a": "0.70",
+    "b": "0.30"
+   },
+   "q_learn": {
+    "fraction": "2142107433/3699591250",
+    "decimal": 0.579012
+   },
+   "per_source_calculation_for_comparison": {
+    "fraction": "23219255070693/37049233994186",
+    "decimal": 0.626713
+   }
+  },
+  {
+   "id": "L-two-resolved",
+   "description": "Two resolved events.",
+   "type_list": [
+    "careful",
+    "contrary",
+    "uninformative"
+   ],
+   "sources": [
+    "a",
+    "b",
+    "c"
+   ],
+   "closed_events": [
+    {
+     "reports": {
+      "a": "0.70",
+      "b": "0.30"
+     },
+     "outcome": true
+    },
+    {
+     "reports": {
+      "a": "0.90",
+      "c": "0.50"
+     },
+     "outcome": true
+    }
+   ],
+   "target_reports": {
+    "a": "0.70"
+   },
+   "q_learn": {
+    "fraction": "63907014105/101128815794",
+    "decimal": 0.631937
+   },
+   "per_source_calculation_for_comparison": {
+    "fraction": "63907014105/101128815794",
+    "decimal": 0.631937
+   }
+  },
+  {
+   "id": "L-with-unresolved",
+   "description": "Two resolved events and one closed event that has not resolved.",
+   "type_list": [
+    "careful",
+    "contrary",
+    "uninformative"
+   ],
+   "sources": [
+    "a",
+    "b",
+    "c"
+   ],
+   "closed_events": [
+    {
+     "reports": {
+      "a": "0.70",
+      "b": "0.30"
+     },
+     "outcome": true
+    },
+    {
+     "reports": {
+      "a": "0.90",
+      "c": "0.50"
+     },
+     "outcome": true
+    },
+    {
+     "reports": {
+      "b": "0.10",
+      "c": "0.85"
+     },
+     "outcome": null
+    }
+   ],
+   "target_reports": {
+    "a": "0.70",
+    "b": "0.30"
+   },
+   "q_learn": {
+    "fraction": "3936006358351743/5985350875697918",
+    "decimal": 0.657607
+   },
+   "per_source_calculation_for_comparison": {
+    "fraction": "761381848174206675461161791/1109791890973300229597706878",
+    "decimal": 0.686058
+   }
+  },
+  {
+   "id": "L-after-resolution",
+   "description": "The same, after the third event resolves as not happening. An implementation that updates at closure and again at resolution must give this value and must not count the third event's reports twice.",
+   "type_list": [
+    "careful",
+    "contrary",
+    "uninformative"
+   ],
+   "sources": [
+    "a",
+    "b",
+    "c"
+   ],
+   "closed_events": [
+    {
+     "reports": {
+      "a": "0.70",
+      "b": "0.30"
+     },
+     "outcome": true
+    },
+    {
+     "reports": {
+      "a": "0.90",
+      "c": "0.50"
+     },
+     "outcome": true
+    },
+    {
+     "reports": {
+      "b": "0.10",
+      "c": "0.85"
+     },
+     "outcome": false
+    }
+   ],
+   "target_reports": {
+    "a": "0.70",
+    "b": "0.30"
+   },
+   "q_learn": {
+    "fraction": "31745354024249703/60992861667692750",
+    "decimal": 0.520477
+   },
+   "per_source_calculation_for_comparison": {
+    "fraction": "740434239819668616445571085/1417970606507589330964605466",
+    "decimal": 0.522179
+   }
+  },
+  {
+   "id": "L-five-types",
+   "description": "Two resolved events under the five-type list.",
+   "type_list": [
+    "careful",
+    "overconfident",
+    "hedger",
+    "contrary",
+    "uninformative"
+   ],
+   "sources": [
+    "a",
+    "b",
+    "c"
+   ],
+   "closed_events": [
+    {
+     "reports": {
+      "a": "0.70",
+      "b": "0.30"
+     },
+     "outcome": true
+    },
+    {
+     "reports": {
+      "a": "0.90",
+      "c": "0.50"
+     },
+     "outcome": true
+    }
+   ],
+   "target_reports": {
+    "a": "0.70",
+    "c": "0.55"
+   },
+   "q_learn": {
+    "fraction": "5670610603501/8866005171810",
+    "decimal": 0.63959
+   }
+  }
+ ],
+ "shared_event_check": {
+  "description": "Codex's example in its own two-state world: event probabilities 1/5 and 4/5, two report values, each source faithful or reversing with probability 1/2. Both report high on a resolved event that happened, then both report high on the target.",
+  "q_learn": {
+   "fraction": "17/25",
+   "decimal": 0.68
+  },
+  "per_source_calculation_for_comparison": {
+   "fraction": "13/17",
+   "decimal": 0.764706
+  }
+ }
+}

@@ -147,8 +147,8 @@ Every row is a parameter the generator accepts on its own. The named levels are 
 | Sources | 3 | 6 | 10 | 20 | 40 |
 | Events, all of which close and resolve | 6 | 20 | 60 | 200 | 800 |
 | Sources per event, mean | 2 | 2 | 2.5 | set in W12 | set in W12 |
-| Statements per source per event, mean | 1.5 | 2 | 2.5 | set in W12 | set in W12 |
-| Messages, derived, approximate | 33 | 170 | 825 | several thousand | tens of thousands |
+| Statements per source per event, mean | 1.5 | 2.25 | 2.5 | set in W12 | set in W12 |
+| Messages, derived, approximate | 33 | 186 | 825 | several thousand | tens of thousands |
 | Events open at once, at most | 2 | 4 | 8 | 15 | 30 |
 | Revision kinds | absolute | + withdrawal | + relative | + relative to another speaker | same |
 | Hearsay share of messages | 0 | 5% | 10%, some out of date | 15% | 15% |
@@ -219,7 +219,7 @@ Every scheduled question counts in every score, on both scales. A question with 
 
 - **Truth loss**: the squared difference (q − q_full)², summed over the truth questions of all episodes in the level's fixed set. Squared distance is used because the answer that minimises its expected value is the event probability given what the agent has seen, which is what the question asks for. Absolute distance is minimised by a median instead. In Codex's example the visible history leaves an 80% chance that q_full is 0.30 and a 20% chance that it is 0.80. The event probability is 0.40. Under absolute distance, answering 0.40 costs 0.16 in expectation and answering 0.30 costs 0.10, so the better answer scores worse. Under squared distance 0.40 costs 0.04 and 0.30 costs 0.05. The expected squared distance also equals the agent's expected Brier score minus the full oracle's, so the low-noise score and the outcome-based score measure the same quantity.
 - **Truth skill**: 100 × (1 − L_agent / L_base), where L_agent is the agent's summed truth loss and L_base is the summed truth loss of a fixed answer of 0.5 on the same questions. The sums are taken over the whole set before dividing. An agent that always answers 0.5 scores 0 and the full oracle scores 100. If L_base is zero, which happens in a breakdown cell where every q_full is 0.5, the report gives the raw loss and marks skill as undefined.
-- **Learner reference line**: the truth skill of q_learn on the same episode, computed by the suite. It marks what is attainable by a reader who knows the list of types and learns the sources jointly from the visible history. The gap between it and 100 is the cost of the types being hidden. An agent is not given the list, so the line is a reference and not a ceiling.
+- **Learner reference line**: the truth skill of q_learn on the same episode, computed by the suite. It marks what is attainable by a reader who knows the list of types and learns the sources jointly from the visible history. Score reports call it the closed-event learner. The gap between it and 100 has two parts: the cost of the types being hidden, and the evidence from open events that this reference does not use and a submitted agent may. An agent is not given the list, so the line is a reference and not a ceiling.
 - **Brier score** against outcomes, shown beside the Brier scores of q_full and q_learn, and a calibration table grouping questions by q.
 - **Breakdown** by the true type of the sources involved, by length of their records at the time of the question, and by number of sources on the event.
 
@@ -235,7 +235,7 @@ Every event, source, statement and question has a stable identifier in the recor
 
 An altered closing report is drawn from the source's own table for the event's hidden state, with the state, the types and the outcome held fixed, and the statements leading to it are rebuilt. A value forced by hand could have probability zero under the source's type, and then no correct truth answer exists. The record notes whether the new draw differs from the original.
 
-For reworded and padded pairs, the report is the mean absolute difference between the agent's answers to matching questions. The correct difference is zero. For altered pairs, the report is the error in the agent's change against the key's change, on the questions whose key changed, and the mean absolute change on the questions whose key did not.
+For reworded and padded pairs, the report is the mean absolute difference between the agent's answers to matching questions. The correct difference is zero. For altered pairs, the report is the error in the agent's change against the key's change, on the questions whose key changed, and the mean absolute change on the questions whose key did not. Truth questions on later events need separate treatment: an altered closing report leaves their full-oracle answer unchanged and can move the closed-event learner's answer, because the reader has learned something different about the source. For those questions the report shows the agent's change beside both reference changes and does not count a change as an error.
 
 ### Reference agents
 
@@ -278,7 +278,7 @@ A level's results are published as usable only if all of these hold on its devel
 3. "Last number by speaker" scores below 60 on tracking at L2 and above.
 4. "Copy the forecast" scores at least 20 points of truth skill below the learner reference. At L1 and L2, where a source is as likely to be contrary as careful, its truth skill is near zero or negative.
 5. An independent implementation of the tracking key agrees with the generator's key on every question.
-6. The ledger tracker with history scores above the ledger tracker on questions that follow a withdrawal, with an interval that excludes zero, and the two differ by less than 2 points on the other questions.
+6. At L2 and L3, the ledger tracker with history scores above the ledger tracker on tracking questions whose answer depends on restoring a withdrawn value, with an interval that excludes zero, and the two differ by less than 2 points on the other questions. At L1, which has no withdrawals, the two trackers give identical answers.
 7. The generated logs meet the level's stated minimum counts for each statement kind and for events with two or more sources.
 
 The thresholds in conditions 3 and 4 were written before the truth loss changed to squared distance. Step W2 restates them for the new loss before any reference agent is run.
