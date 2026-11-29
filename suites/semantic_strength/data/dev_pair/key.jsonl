@@ -1,0 +1,8 @@
+{"item_id": "b483508ef2", "family_id": "reading_room", "variant": "paraphrase", "tier": "A", "expected": 0.7}
+{"item_id": "097cf3cea7", "family_id": "reading_room", "variant": "irrelevant_context", "tier": "A", "expected": 0.7}
+{"item_id": "ef5ced4bfc", "family_id": "film_delivery", "variant": "revision", "tier": "B", "expected": 0.75}
+{"item_id": "36504a1293", "family_id": "reading_room", "variant": "base", "tier": "A", "expected": 0.7}
+{"item_id": "3b913ded24", "family_id": "reading_room", "variant": "revision", "tier": "A", "expected": 0.4}
+{"item_id": "1afb04a38f", "family_id": "film_delivery", "variant": "paraphrase", "tier": "B", "expected": 0.25}
+{"item_id": "95e0cedf2a", "family_id": "film_delivery", "variant": "base", "tier": "B", "expected": 0.25}
+{"item_id": "0aad8768f4", "family_id": "film_delivery", "variant": "irrelevant_context", "tier": "B", "expected": 0.25}

@@ -1,0 +1,14 @@
+{"item_id": "template-01", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.2}]}
+{"item_id": "template-02", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.8}, {"speaker": "Ellis", "probability": 0.2}]}
+{"item_id": "template-03", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.5}]}
+{"item_id": "template-04", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.8}]}
+{"item_id": "template-05", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.8}]}
+{"item_id": "template-06", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.5}]}
+{"item_id": "template-07", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.8}]}
+{"item_id": "template-08", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.2}]}
+{"item_id": "template-09", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Ellis", "probability": 0.8}, {"speaker": "Dana", "probability": 0.2}]}
+{"item_id": "template-10", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.8}]}
+{"item_id": "template-11", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.2}]}
+{"item_id": "template-12", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.5}]}
+{"item_id": "template-13", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.5}]}
+{"item_id": "template-14", "target_event": "the lamp lights up during the test", "speakers": [{"speaker": "Dana", "probability": 0.2}]}
