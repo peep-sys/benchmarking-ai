@@ -1,0 +1,1424 @@
+{
+ "note": "Probabilities are exact fractions written as strings. Decimals are rounded to six places.",
+ "examples": [
+  {
+   "id": "V1",
+   "condition": "verification",
+   "purpose": "Codex's two-source example",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/2"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/2"
+    }
+   },
+   "sources": [
+    {
+     "name": "A",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/4",
+        "1/5": "3/4"
+       },
+       "high": {
+        "4/5": "3/4",
+        "1/5": "1/4"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "4/5"
+    },
+    {
+     "name": "B",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/3",
+        "1/5": "2/3"
+       },
+       "high": {
+        "4/5": "2/3",
+        "1/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "1/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "14/25",
+    "event_probability_decimal": 0.56,
+    "state_posterior": {
+     "low": "2/5",
+     "high": "3/5"
+    },
+    "type_posteriors": {
+     "A": {
+      "known": "1"
+     },
+     "B": {
+      "known": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "V2",
+   "condition": "verification",
+   "purpose": "V1 with the two reports swapped between the sources",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/2"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/2"
+    }
+   },
+   "sources": [
+    {
+     "name": "A",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/4",
+        "1/5": "3/4"
+       },
+       "high": {
+        "4/5": "3/4",
+        "1/5": "1/4"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "1/5"
+    },
+    {
+     "name": "B",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/3",
+        "1/5": "2/3"
+       },
+       "high": {
+        "4/5": "2/3",
+        "1/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "11/25",
+    "event_probability_decimal": 0.44,
+    "state_posterior": {
+     "low": "3/5",
+     "high": "2/5"
+    },
+    "type_posteriors": {
+     "A": {
+      "known": "1"
+     },
+     "B": {
+      "known": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "V3",
+   "condition": "verification",
+   "purpose": "V1 plus a source equally likely to give either report in both states; the answer must equal V1",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/2"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/2"
+    }
+   },
+   "sources": [
+    {
+     "name": "A",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/4",
+        "1/5": "3/4"
+       },
+       "high": {
+        "4/5": "3/4",
+        "1/5": "1/4"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "4/5"
+    },
+    {
+     "name": "B",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/3",
+        "1/5": "2/3"
+       },
+       "high": {
+        "4/5": "2/3",
+        "1/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "1/5"
+    },
+    {
+     "name": "C",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/2",
+        "1/5": "1/2"
+       },
+       "high": {
+        "4/5": "1/2",
+        "1/5": "1/2"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "14/25",
+    "event_probability_decimal": 0.56,
+    "state_posterior": {
+     "low": "2/5",
+     "high": "3/5"
+    },
+    "type_posteriors": {
+     "A": {
+      "known": "1"
+     },
+     "B": {
+      "known": "1"
+     },
+     "C": {
+      "known": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "V4",
+   "condition": "verification",
+   "purpose": "Source A alone",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/2"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/2"
+    }
+   },
+   "sources": [
+    {
+     "name": "A",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/4",
+        "1/5": "3/4"
+       },
+       "high": {
+        "4/5": "3/4",
+        "1/5": "1/4"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "13/20",
+    "event_probability_decimal": 0.65,
+    "state_posterior": {
+     "low": "1/4",
+     "high": "3/4"
+    },
+    "type_posteriors": {
+     "A": {
+      "known": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "V5",
+   "condition": "verification",
+   "purpose": "Source B alone",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/2"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/2"
+    }
+   },
+   "sources": [
+    {
+     "name": "B",
+     "types": {
+      "known": {
+       "low": {
+        "4/5": "1/3",
+        "1/5": "2/3"
+       },
+       "high": {
+        "4/5": "2/3",
+        "1/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "known": "1"
+     },
+     "history": [],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "3/5",
+    "event_probability_decimal": 0.6,
+    "state_posterior": {
+     "low": "1/3",
+     "high": "2/3"
+    },
+    "type_posteriors": {
+     "B": {
+      "known": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "V6",
+   "condition": "verification",
+   "purpose": "Three states, source known to be careful",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "D",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1"
+     },
+     "history": [],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "71/100",
+    "event_probability_decimal": 0.71,
+    "state_posterior": {
+     "low": "1/10",
+     "mid": "1/10",
+     "high": "4/5"
+    },
+    "type_posteriors": {
+     "D": {
+      "careful": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "V7",
+   "condition": "verification",
+   "purpose": "Three states, source known to be bold",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "D",
+     "types": {
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      }
+     },
+     "type_prior": {
+      "bold": "1"
+     },
+     "history": [],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "31/50",
+    "event_probability_decimal": 0.62,
+    "state_posterior": {
+     "low": "2/15",
+     "mid": "1/3",
+     "high": "8/15"
+    },
+    "type_posteriors": {
+     "D": {
+      "bold": "1"
+     }
+    }
+   }
+  },
+  {
+   "id": "R0",
+   "condition": "track_record",
+   "purpose": "No history; the answer rests on the type prior and the report",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "D",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "107/175",
+    "event_probability_decimal": 0.611429,
+    "state_posterior": {
+     "low": "19/105",
+     "mid": "4/15",
+     "high": "58/105"
+    },
+    "type_posteriors": {
+     "D": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     }
+    }
+   }
+  },
+  {
+   "id": "R1",
+   "condition": "track_record",
+   "purpose": "Four past forecasts; the 1/2 report rules out bold and two types remain",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "D",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/2",
+       "happened": true
+      }
+     ],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "16629419/27118900",
+    "event_probability_decimal": 0.613204,
+    "state_posterior": {
+     "low": "1688567/8135670",
+     "mid": "1688567/8135670",
+     "high": "2379268/4067835"
+    },
+    "type_posteriors": {
+     "D": {
+      "careful": "146189/271189",
+      "bold": "0",
+      "uninformative": "125000/271189"
+     }
+    }
+   }
+  },
+  {
+   "id": "R2",
+   "condition": "track_record",
+   "purpose": "Three past forecasts; all three types remain",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "D",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      }
+     ],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "53233441/84472325",
+    "event_probability_decimal": 0.630188,
+    "state_posterior": {
+     "low": "1429975/10136679",
+     "mid": "2055584/7240485",
+     "high": "29144432/50683395"
+    },
+    "type_posteriors": {
+     "D": {
+      "careful": "357911/1287268",
+      "bold": "804357/1287268",
+      "uninformative": "31250/321817"
+     }
+    }
+   }
+  },
+  {
+   "id": "R3",
+   "condition": "track_record",
+   "purpose": "Two sources with different histories",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "X",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/2",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      }
+     ],
+     "current_report": "4/5"
+    },
+    {
+     "name": "Y",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": true
+      },
+      {
+       "report": "1/2",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": true
+      }
+     ],
+     "current_report": "1/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "316200894827/502698789654",
+    "event_probability_decimal": 0.629007,
+    "state_posterior": {
+     "low": "4264830829288/20359300980987",
+     "mid": "3074686822411/20359300980987",
+     "high": "13019783329288/20359300980987"
+    },
+    "type_posteriors": {
+     "X": {
+      "careful": "357911/482911",
+      "bold": "0",
+      "uninformative": "125000/482911"
+     },
+     "Y": {
+      "careful": "24389/149389",
+      "bold": "0",
+      "uninformative": "125000/149389"
+     }
+    }
+   }
+  },
+  {
+   "id": "R4",
+   "condition": "track_record",
+   "purpose": "R3 with the two reports swapped between the sources",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "X",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/2",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      }
+     ],
+     "current_report": "1/5"
+    },
+    {
+     "name": "Y",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": true
+      },
+      {
+       "report": "1/2",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": true
+      }
+     ],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "186497894827/502698789654",
+    "event_probability_decimal": 0.370993,
+    "state_posterior": {
+     "low": "13019783329288/20359300980987",
+     "mid": "3074686822411/20359300980987",
+     "high": "4264830829288/20359300980987"
+    },
+    "type_posteriors": {
+     "X": {
+      "careful": "357911/482911",
+      "bold": "0",
+      "uninformative": "125000/482911"
+     },
+     "Y": {
+      "careful": "24389/149389",
+      "bold": "0",
+      "uninformative": "125000/149389"
+     }
+    }
+   }
+  },
+  {
+   "id": "R3x",
+   "condition": "track_record",
+   "purpose": "R3 using Source X alone",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "X",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/2",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      }
+     ],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "31661681/48291100",
+    "event_probability_decimal": 0.655642,
+    "state_posterior": {
+     "low": "2323733/14487330",
+     "mid": "2323733/14487330",
+     "high": "4919932/7243665"
+    },
+    "type_posteriors": {
+     "X": {
+      "careful": "357911/482911",
+      "bold": "0",
+      "uninformative": "125000/482911"
+     }
+    }
+   }
+  },
+  {
+   "id": "R3y",
+   "condition": "track_record",
+   "purpose": "R3 using Source Y alone",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "Y",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "bold": {
+       "low": {
+        "1/5": "4/5",
+        "4/5": "1/5"
+       },
+       "mid": {
+        "1/5": "1/2",
+        "4/5": "1/2"
+       },
+       "high": {
+        "1/5": "1/5",
+        "4/5": "4/5"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "bold": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": true
+      },
+      {
+       "report": "1/2",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": true
+      }
+     ],
+     "current_report": "1/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "6957281/14938900",
+    "event_probability_decimal": 0.465716,
+    "state_posterior": {
+     "low": "917668/2240835",
+     "mid": "1323167/4481670",
+     "high": "1323167/4481670"
+    },
+    "type_posteriors": {
+     "Y": {
+      "careful": "24389/149389",
+      "bold": "0",
+      "uninformative": "125000/149389"
+     }
+    }
+   }
+  }
+ ],
+ "comparison_calculations": {
+  "R3": {
+   "copy_stated_forecast_per_source": {
+    "X": 0.8,
+    "Y": 0.2
+   },
+   "single_source_reference": {
+    "X": 0.655642,
+    "Y": 0.465716
+   },
+   "equal_weight_average": 0.560679,
+   "log_odds_pooling": 0.624005,
+   "reference": 0.629007
+  }
+ }
+}
