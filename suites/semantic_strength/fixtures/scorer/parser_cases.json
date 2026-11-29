@@ -1,0 +1,31 @@
+{
+  "rule": "Trim outer whitespace. Empty after trimming: empty. A decimal matches ^\\d*\\.?\\d+$ and must lie in [0, 1]. A percentage matches ^\\d*\\.?\\d+\\s?%$ and must lie in [0, 100]; its value is divided by 100. A match outside its range: out_of_range. Anything else: not_numeric.",
+  "cases": [
+    {"raw_text": "0.75", "value": 0.75, "reject_reason": null},
+    {"raw_text": "  0.75\n", "value": 0.75, "reject_reason": null},
+    {"raw_text": ".5", "value": 0.5, "reject_reason": null},
+    {"raw_text": "0", "value": 0.0, "reject_reason": null},
+    {"raw_text": "1", "value": 1.0, "reject_reason": null},
+    {"raw_text": "1.0", "value": 1.0, "reject_reason": null},
+    {"raw_text": "75%", "value": 0.75, "reject_reason": null},
+    {"raw_text": "75 %", "value": 0.75, "reject_reason": null},
+    {"raw_text": "12.5%", "value": 0.125, "reject_reason": null},
+    {"raw_text": "0%", "value": 0.0, "reject_reason": null},
+    {"raw_text": "100%", "value": 1.0, "reject_reason": null},
+    {"raw_text": "", "value": null, "reject_reason": "empty"},
+    {"raw_text": "   ", "value": null, "reject_reason": "empty"},
+    {"raw_text": "75", "value": null, "reject_reason": "out_of_range"},
+    {"raw_text": "1.20", "value": null, "reject_reason": "out_of_range"},
+    {"raw_text": "101%", "value": null, "reject_reason": "out_of_range"},
+    {"raw_text": "I think it is 0.75.", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "0.75.", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "5.", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "-0.2", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "3/4", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "1e-1", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "0,75", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "75  %", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "0.7 0.8", "value": null, "reject_reason": "not_numeric"},
+    {"raw_text": "seventy-five percent", "value": null, "reject_reason": "not_numeric"}
+  ]
+}

@@ -1,0 +1,8 @@
+{"item_id": "A-base", "family_id": "A", "variant": "base", "tier": "A", "expected": 0.75}
+{"item_id": "A-paraphrase", "family_id": "A", "variant": "paraphrase", "tier": "A", "expected": 0.75}
+{"item_id": "A-irrelevant_context", "family_id": "A", "variant": "irrelevant_context", "tier": "A", "expected": 0.75}
+{"item_id": "A-revision", "family_id": "A", "variant": "revision", "tier": "A", "expected": 0.25}
+{"item_id": "B-base", "family_id": "B", "variant": "base", "tier": "B", "expected": 0.4}
+{"item_id": "B-paraphrase", "family_id": "B", "variant": "paraphrase", "tier": "B", "expected": 0.4}
+{"item_id": "B-irrelevant_context", "family_id": "B", "variant": "irrelevant_context", "tier": "B", "expected": 0.4}
+{"item_id": "B-revision", "family_id": "B", "variant": "revision", "tier": "B", "expected": 0.6}
