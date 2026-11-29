@@ -408,7 +408,7 @@
   {
    "id": "V7",
    "condition": "verification",
-   "purpose": "Three states, source known to be bold",
+   "purpose": "Three states, source known to be contrary",
    "states": {
     "low": {
      "event_probability": "1/5",
@@ -427,39 +427,42 @@
     {
      "name": "D",
      "types": {
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       }
      },
      "type_prior": {
-      "bold": "1"
+      "contrary": "1"
      },
      "history": [],
      "current_report": "4/5"
     }
    ],
    "expected": {
-    "event_probability": "31/50",
-    "event_probability_decimal": 0.62,
+    "event_probability": "29/100",
+    "event_probability_decimal": 0.29,
     "state_posterior": {
-     "low": "2/15",
-     "mid": "1/3",
-     "high": "8/15"
+     "low": "4/5",
+     "mid": "1/10",
+     "high": "1/10"
     },
     "type_posteriors": {
      "D": {
-      "bold": "1"
+      "contrary": "1"
      }
     }
    }
@@ -467,7 +470,7 @@
   {
    "id": "R0",
    "condition": "track_record",
-   "purpose": "No history; the answer rests on the type prior and the report",
+   "purpose": "No history; the informative types cancel and the answer is the prior event probability",
    "states": {
     "low": {
      "event_probability": "1/5",
@@ -503,18 +506,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -537,7 +543,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [],
@@ -545,17 +551,17 @@
     }
    ],
    "expected": {
-    "event_probability": "107/175",
-    "event_probability_decimal": 0.611429,
+    "event_probability": "1/2",
+    "event_probability_decimal": 0.5,
     "state_posterior": {
-     "low": "19/105",
-     "mid": "4/15",
-     "high": "58/105"
+     "low": "37/90",
+     "mid": "8/45",
+     "high": "37/90"
     },
     "type_posteriors": {
      "D": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      }
     }
@@ -564,7 +570,7 @@
   {
    "id": "R1",
    "condition": "track_record",
-   "purpose": "Four past forecasts; the 1/2 report rules out bold and two types remain",
+   "purpose": "Four past forecasts with mixed evidence; all three types stay plausible",
    "states": {
     "low": {
      "event_probability": "1/5",
@@ -600,18 +606,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -634,7 +643,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [
@@ -659,18 +668,18 @@
     }
    ],
    "expected": {
-    "event_probability": "16629419/27118900",
-    "event_probability_decimal": 0.613204,
+    "event_probability": "3060173/5515000",
+    "event_probability_decimal": 0.554882,
     "state_posterior": {
-     "low": "1688567/8135670",
-     "mid": "1688567/8135670",
-     "high": "2379268/4067835"
+     "low": "3121631/9927000",
+     "mid": "18677/99270",
+     "high": "4937669/9927000"
     },
     "type_posteriors": {
      "D": {
-      "careful": "146189/271189",
-      "bold": "0",
-      "uninformative": "125000/271189"
+      "careful": "146189/330900",
+      "contrary": "59711/330900",
+      "uninformative": "1250/3309"
      }
     }
    }
@@ -678,7 +687,7 @@
   {
    "id": "R2",
    "condition": "track_record",
-   "purpose": "Three past forecasts; all three types remain",
+   "purpose": "Three past forecasts that all fit a careful source",
    "states": {
     "low": {
      "event_probability": "1/5",
@@ -714,18 +723,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -748,7 +760,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [
@@ -769,18 +781,328 @@
     }
    ],
    "expected": {
-    "event_probability": "53233441/84472325",
-    "event_probability_decimal": 0.630188,
+    "event_probability": "5394827/8455000",
+    "event_probability_decimal": 0.638064,
     "state_posterior": {
-     "low": "1429975/10136679",
-     "mid": "2055584/7240485",
-     "high": "29144432/50683395"
+     "low": "2909069/15219000",
+     "mid": "23969/152190",
+     "high": "9913031/15219000"
     },
     "type_posteriors": {
      "D": {
-      "careful": "357911/1287268",
-      "bold": "804357/1287268",
-      "uninformative": "31250/321817"
+      "careful": "357911/507300",
+      "contrary": "24389/507300",
+      "uninformative": "1250/5073"
+     }
+    }
+   }
+  },
+  {
+   "id": "R5",
+   "condition": "track_record",
+   "purpose": "R2's history with a current report of 1/2; the answer must be 1/2 under any history",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "D",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "contrary": {
+       "low": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "contrary": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      }
+     ],
+     "current_report": "1/2"
+    }
+   ],
+   "expected": {
+    "event_probability": "1/2",
+    "event_probability_decimal": 0.5,
+    "state_posterior": {
+     "low": "23969/152190",
+     "mid": "52126/76095",
+     "high": "23969/152190"
+    },
+    "type_posteriors": {
+     "D": {
+      "careful": "357911/507300",
+      "contrary": "24389/507300",
+      "uninformative": "1250/5073"
+     }
+    }
+   }
+  },
+  {
+   "id": "R6",
+   "condition": "track_record",
+   "purpose": "Twenty-four past forecasts: 17 extreme reports that matched the outcome, 3 that did not, 4 reports of 1/2",
+   "states": {
+    "low": {
+     "event_probability": "1/5",
+     "prior": "1/3"
+    },
+    "mid": {
+     "event_probability": "1/2",
+     "prior": "1/3"
+    },
+    "high": {
+     "event_probability": "4/5",
+     "prior": "1/3"
+    }
+   },
+   "sources": [
+    {
+     "name": "D",
+     "types": {
+      "careful": {
+       "low": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       }
+      },
+      "contrary": {
+       "low": {
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
+       },
+       "mid": {
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
+       },
+       "high": {
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
+       }
+      },
+      "uninformative": {
+       "low": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "mid": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       },
+       "high": {
+        "1/5": "1/3",
+        "1/2": "1/3",
+        "4/5": "1/3"
+       }
+      }
+     },
+     "type_prior": {
+      "careful": "1/3",
+      "contrary": "1/3",
+      "uninformative": "1/3"
+     },
+     "history": [
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "4/5",
+       "happened": true
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": false
+      },
+      {
+       "report": "1/2",
+       "happened": true
+      },
+      {
+       "report": "1/2",
+       "happened": true
+      },
+      {
+       "report": "1/2",
+       "happened": false
+      },
+      {
+       "report": "1/2",
+       "happened": false
+      },
+      {
+       "report": "4/5",
+       "happened": false
+      },
+      {
+       "report": "4/5",
+       "happened": false
+      },
+      {
+       "report": "1/5",
+       "happened": true
+      }
+     ],
+     "current_report": "4/5"
+    }
+   ],
+   "expected": {
+    "event_probability": "172482213301145211986746236541092995/243873449240070550842752170727089066",
+    "event_probability_decimal": 0.707261,
+    "state_posterior": {
+     "low": "2261672790982148074325940237814837873/21948610431606349575847695365438015940",
+     "mid": "1130809122654536228792384768271900797/10974305215803174787923847682719007970",
+     "high": "17425319395315129043936985591079376473/21948610431606349575847695365438015940"
+    },
+    "type_posteriors": {
+     "D": {
+      "careful": "722081007143145551731057907358836899/731620347720211652528256512181267198",
+      "contrary": "2597413003600797198604822430299/731620347720211652528256512181267198",
+      "uninformative": "4768371582031250000000000000000000/365810173860105826264128256090633599"
      }
     }
    }
@@ -788,7 +1110,7 @@
   {
    "id": "R3",
    "condition": "track_record",
-   "purpose": "Two sources with different histories",
+   "purpose": "Two sources; X's history fits careful and Y's fits contrary, so opposite reports point the same way",
    "states": {
     "low": {
      "event_probability": "1/5",
@@ -824,18 +1146,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -858,7 +1183,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [
@@ -901,18 +1226,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -935,7 +1263,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [
@@ -960,23 +1288,23 @@
     }
    ],
    "expected": {
-    "event_probability": "316200894827/502698789654",
-    "event_probability_decimal": 0.629007,
+    "event_probability": "27726549393307/37491998554574",
+    "event_probability_decimal": 0.739532,
     "state_posterior": {
-     "low": "4264830829288/20359300980987",
-     "mid": "3074686822411/20359300980987",
-     "high": "13019783329288/20359300980987"
+     "low": "8462682446761/112475995663722",
+     "mid": "2872564805000/56237997831861",
+     "high": "98268183606961/112475995663722"
     },
     "type_posteriors": {
      "X": {
-      "careful": "357911/482911",
-      "bold": "0",
-      "uninformative": "125000/482911"
+      "careful": "357911/507300",
+      "contrary": "24389/507300",
+      "uninformative": "1250/5073"
      },
      "Y": {
-      "careful": "24389/149389",
-      "bold": "0",
-      "uninformative": "125000/149389"
+      "careful": "24389/507300",
+      "contrary": "357911/507300",
+      "uninformative": "1250/5073"
      }
     }
    }
@@ -1020,18 +1348,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -1054,7 +1385,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [
@@ -1097,18 +1428,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -1131,7 +1465,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [
@@ -1156,23 +1490,23 @@
     }
    ],
    "expected": {
-    "event_probability": "186497894827/502698789654",
-    "event_probability_decimal": 0.370993,
+    "event_probability": "9765449161267/37491998554574",
+    "event_probability_decimal": 0.260468,
     "state_posterior": {
-     "low": "13019783329288/20359300980987",
-     "mid": "3074686822411/20359300980987",
-     "high": "4264830829288/20359300980987"
+     "low": "98268183606961/112475995663722",
+     "mid": "2872564805000/56237997831861",
+     "high": "8462682446761/112475995663722"
     },
     "type_posteriors": {
      "X": {
-      "careful": "357911/482911",
-      "bold": "0",
-      "uninformative": "125000/482911"
+      "careful": "357911/507300",
+      "contrary": "24389/507300",
+      "uninformative": "1250/5073"
      },
      "Y": {
-      "careful": "24389/149389",
-      "bold": "0",
-      "uninformative": "125000/149389"
+      "careful": "24389/507300",
+      "contrary": "357911/507300",
+      "uninformative": "1250/5073"
      }
     }
    }
@@ -1216,18 +1550,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -1250,7 +1587,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [
@@ -1275,18 +1612,18 @@
     }
    ],
    "expected": {
-    "event_probability": "31661681/48291100",
-    "event_probability_decimal": 0.655642,
+    "event_probability": "5394827/8455000",
+    "event_probability_decimal": 0.638064,
     "state_posterior": {
-     "low": "2323733/14487330",
-     "mid": "2323733/14487330",
-     "high": "4919932/7243665"
+     "low": "2909069/15219000",
+     "mid": "23969/152190",
+     "high": "9913031/15219000"
     },
     "type_posteriors": {
      "X": {
-      "careful": "357911/482911",
-      "bold": "0",
-      "uninformative": "125000/482911"
+      "careful": "357911/507300",
+      "contrary": "24389/507300",
+      "uninformative": "1250/5073"
      }
     }
    }
@@ -1330,18 +1667,21 @@
         "4/5": "4/5"
        }
       },
-      "bold": {
+      "contrary": {
        "low": {
-        "1/5": "4/5",
-        "4/5": "1/5"
+        "1/5": "1/10",
+        "1/2": "1/10",
+        "4/5": "4/5"
        },
        "mid": {
-        "1/5": "1/2",
-        "4/5": "1/2"
+        "1/5": "1/10",
+        "1/2": "4/5",
+        "4/5": "1/10"
        },
        "high": {
-        "1/5": "1/5",
-        "4/5": "4/5"
+        "1/5": "4/5",
+        "1/2": "1/10",
+        "4/5": "1/10"
        }
       },
       "uninformative": {
@@ -1364,7 +1704,7 @@
      },
      "type_prior": {
       "careful": "1/3",
-      "bold": "1/3",
+      "contrary": "1/3",
       "uninformative": "1/3"
      },
      "history": [
@@ -1389,18 +1729,18 @@
     }
    ],
    "expected": {
-    "event_probability": "6957281/14938900",
-    "event_probability_decimal": 0.465716,
+    "event_probability": "5394827/8455000",
+    "event_probability_decimal": 0.638064,
     "state_posterior": {
-     "low": "917668/2240835",
-     "mid": "1323167/4481670",
-     "high": "1323167/4481670"
+     "low": "2909069/15219000",
+     "mid": "23969/152190",
+     "high": "9913031/15219000"
     },
     "type_posteriors": {
      "Y": {
-      "careful": "24389/149389",
-      "bold": "0",
-      "uninformative": "125000/149389"
+      "careful": "24389/507300",
+      "contrary": "357911/507300",
+      "uninformative": "1250/5073"
      }
     }
    }
@@ -1413,12 +1753,12 @@
     "Y": 0.2
    },
    "single_source_reference": {
-    "X": 0.655642,
-    "Y": 0.465716
+    "X": 0.638064,
+    "Y": 0.638064
    },
-   "equal_weight_average": 0.560679,
-   "log_odds_pooling": 0.624005,
-   "reference": 0.629007
+   "equal_weight_average": 0.638064,
+   "log_odds_pooling": 0.756565,
+   "reference": 0.739532
   }
  }
 }
