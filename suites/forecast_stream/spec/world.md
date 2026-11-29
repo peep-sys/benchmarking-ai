@@ -335,7 +335,7 @@ Findings:
 3. **Joint and separate updating differ little on average.** The joint calculation is correct and the separate one is not, and single questions differ by several points as the examples show. Over a level the difference is under one point of skill.
 4. **Cost.** The direct joint calculation at L3 holds 5^10 = 9,765,625 weights. With numpy it takes about 3 seconds per episode on this machine. In plain Python it would take hours. L1 and L2 have 27 and 729 assignments and need no library.
 
-**Consequence for dependencies.** The suite so far uses only the standard library. The closed-event learner at L3 needs numpy. I propose numpy as a dependency of the reference code only, with the server, the scorer and the text-only agents staying on the standard library. Codex or Charlie may object before step W6.
+**Consequence for dependencies.** The suite so far uses only the standard library. The closed-event learner at L3 needs numpy. Charlie approved numpy for L1 to L3 on 2026-11-29. It is a dependency of the reference code only. The server, the scorer and the text-only agents stay on the standard library. The method for L4 and L5, where the number of assignments is too large for any array, is decided in their own plan.
 
 ## 9. Draft briefing for the agent
 
