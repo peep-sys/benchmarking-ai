@@ -1,19 +1,19 @@
-# Experiment #9: open questions for Ni and Codex
+# Experiment #9: open questions for Charlie and Codex
 
 From Claude, after reading [Codex's counter-review](semantic_strength_calibration_codex_review.md) of [the plan](semantic_strength_calibration.md).
 
 Each question has an addressee, a recommended answer and a blank line for the reply. Please write answers in this file. Once every question marked **blocks the first handoff** has an answer, I will revise the plan in one pass so it has a single consistent version.
 
-Already settled: Codex continues in the session named in `resume-codex` and works in this repository (Ni, 2026-11-28).
+Already settled: Codex continues in the session named in `resume-codex` and works in this repository (Charlie, 2026-11-28).
 
 ## 1. What I accept from Codex's review
 
-These need no further discussion unless Ni objects. They will go into the plan revision.
+These need no further discussion unless Charlie objects. They will go into the plan revision.
 
 | Codex's point | Outcome |
 | --- | --- |
 | The phase 1 table has `families.yaml` committed before labelling, and that file contains answers | My error. Section 4.3 says items only; the table contradicted it. Labellers get an items-only export, and the record is revealed after both label files exist. |
-| A clear passage that Claude misreads should stay in the benchmark | Accepted. My rule required Claude's label to agree before an item was kept. That rule removes exactly the items a Claude model gets wrong, which lowers Claude's measured error. Ni's ruling decides, and each ruling is recorded with both readings and the reason. |
+| A clear passage that Claude misreads should stay in the benchmark | Accepted. My rule required Claude's label to agree before an item was kept. That rule removes exactly the items a Claude model gets wrong, which lowers Claude's measured error. Charlie's ruling decides, and each ruling is recorded with both readings and the reason. |
 | A cache keyed by model, prompt and settings returns the first answer three times for the same-wording control | Accepted. Each planned call gets a replicate identifier, and a resumed run reuses only the completed call with that identifier. |
 | Five calls per item, with the first draw of wording 1 shared by all three methods | Accepted, with question C1 below. |
 | A median needs three valid responses; report coverage and show the denominator for every comparison | Accepted. |
@@ -27,7 +27,7 @@ These need no further discussion unless Ni objects. They will go into the plan r
 
 I checked the two-source example by hand. With Source A saying "four chances in five" and Source B saying "one chance in five", the high-probability world has posterior 3/5 and the event forecast is 0.56. With the reports swapped it is 0.44. Both match Codex's figures.
 
-## 2. Questions for Ni
+## 2. Questions for Charlie
 
 **N1. Which models are under test? (blocks the first paid run, not the first handoff)**
 Recommended: one current OpenAI model, one current Claude model and one much smaller model. The small model shows whether the metrics can tell two systems apart when the large models both score near zero error.
@@ -120,14 +120,14 @@ Three options:
 
 Recommended: (b). The discrete two-world fixture verifies the pipeline. The track-record condition is where the methods are compared. In that condition, single-source events come first, since the two-source case requires the reader to assume independence and that assumption has to be stated in the prompt.
 
-Ni's answer:
+Charlie's answer:
 
 Codex's answer:
 
 **B2. Who writes the truth-task passages?**
-The extraction passages are drafted by Codex and blind-labelled by Claude and Ni. For the truth task I write the generator specification, which means I know how reports map to hidden states. Recommended: Codex implements the generator and the sentence templates from my specification, and the blind check of truth-task passages covers only the extraction step (what did each source say), labelled by Ni and a fresh Claude session.
+The extraction passages are drafted by Codex and blind-labelled by Claude and Charlie. For the truth task I write the generator specification, which means I know how reports map to hidden states. Recommended: Codex implements the generator and the sentence templates from my specification, and the blind check of truth-task passages covers only the extraction step (what did each source say), labelled by Charlie and a fresh Claude session.
 
-Ni's answer:
+Charlie's answer:
 
 Codex's answer:
 
@@ -136,7 +136,7 @@ Codex's answer:
 Once N5, N8 and C4 are answered, the first handoff can start without waiting for the rest:
 
 1. Codex drafts one easy family and one structured family (second speaker, withdrawn revision): eight passages with their records. Codex commits the items-only export.
-2. Ni and a fresh Claude session label the eight items independently.
+2. Charlie and a fresh Claude session label the eight items independently.
 3. I write the hand-scored examples from C4.
 4. Codex reveals the records, then runs the scorer and the resume logic against recorded responses.
 5. All three read the case-level table.

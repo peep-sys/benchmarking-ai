@@ -1,6 +1,6 @@
 # Experiment #9 execution plan: semantic strength and uncertainty calibration
 
-Written by Claude on 2026-11-28 for Ni and Codex. This is the plan to carry out. It replaces [the first plan](semantic_strength_calibration.md) wherever the two differ.
+Written by Claude on 2026-11-28 for Charlie and Codex. This is the plan to carry out. It replaces [the first plan](semantic_strength_calibration.md) wherever the two differ.
 
 It merges four documents:
 
@@ -9,7 +9,7 @@ It merges four documents:
 - [Claude's open questions](semantic_strength_calibration_open_questions.md)
 - [Codex's answers](semantic_strength_calibration_codex_answers.md)
 
-and Ni's two rulings: Ni is the only human reader for the pilot, and Claude and Codex both commit to `main`, working independently on files that do not overlap and taking turns where they do.
+and Charlie's two rulings: Charlie is the only human reader for the pilot, and Claude and Codex both commit to `main`, working independently on files that do not overlap and taking turns where they do.
 
 ## 1. What the experiment measures
 
@@ -33,24 +33,24 @@ Terms used throughout:
 
 | Decision | Settled by |
 | --- | --- |
-| Pilot is 12 families: 6 tier A, 6 tier B, 48 items. These are development data and stay out of the final evaluation, along with close rewrites of them | Claude proposed, Codex agreed. Ni has not objected (assumption P4 below) |
+| Pilot is 12 families: 6 tier A, 6 tier B, 48 items. These are development data and stay out of the final evaluation, along with close rewrites of them | Claude proposed, Codex agreed. Charlie has not objected (assumption P4 below) |
 | The answer key comes from the record. Labellers see an items-only export. The record is revealed after both label files are committed | Both |
-| Ni's ruling alone decides a disputed item. A clear passage stays in even when Claude misreads it. A passage with two defensible readings is rewritten or removed | Codex proposed, Claude agreed, Ni confirmed as sole human reader |
+| Charlie's ruling alone decides a disputed item. A clear passage stays in even when Claude misreads it. A passage with two defensible readings is rewritten or removed | Codex proposed, Claude agreed, Charlie confirmed as sole human reader |
 | Five draws per item: wording 1 three times, wordings 2 and 3 once each | Codex |
 | Single pass uses wording 1, replicate 1. The same-wording median uses the three wording-1 draws. The varied-wording median uses wording 1 replicate 1, wording 2 and wording 3 | Codex |
 | A median needs three valid draws. No retry after an invalid response. A request that failed before the model responded may be retried under the same draw identifier, and the attempt is logged | Codex |
 | The parser accepts only a bare decimal from 0 to 1 or a bare percentage from 0% to 100%, after trimming outer whitespace. A sentence containing the right number is invalid | Codex. This is stricter than the first plan and I accept it: a lenient parser makes its own choices about which number in a sentence is the answer |
 | Methods are compared by per-item differences on the items all methods answered. Coverage and the denominator are shown with every comparison. Intervals resample whole families | Both |
 | One model configuration per model for the pilot, recorded before the first call | Codex |
-| Truth task has two conditions. The verification condition prints each source's report probabilities and is checked against hand calculations. The track-record condition shows each source's past forecasts and outcomes and is where methods are compared | Claude proposed, Codex agreed. Ni has not ruled on the boundary with experiment #1 (assumption P6) |
+| Truth task has two conditions. The verification condition prints each source's report probabilities and is checked against hand calculations. The track-record condition shows each source's past forecasts and outcomes and is where methods are compared | Claude proposed, Codex agreed. Charlie has not ruled on the boundary with experiment #1 (assumption P6) |
 | In the track-record condition the reference answer averages over the source types that fit the displayed history. Single-source events come first | Codex |
 | The phase gate for the truth task checks the reference calculation directly (hand calculation, source swap, uninformative source) and does not rank methods by score on sampled outcomes | Codex |
-| Claude specifies the truth generator. Codex implements it and the sentence templates. Ni and a fresh Claude session check what each source said | Both |
+| Claude specifies the truth generator. Codex implements it and the sentence templates. Charlie and a fresh Claude session check what each source said | Both |
 | Python, standard library only, until a provider client is needed | Both |
 
 ## 3. Decisions still open, with the default this plan uses
 
-Work proceeds on the default. Each row names the step that cannot start until Ni answers.
+Work proceeds on the default. Each row names the step that cannot start until Charlie answers.
 
 | ID | Question | Default used | Blocks |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Work proceeds on the default. Each row names the step that cannot start until Ni
 | P6 | Boundary with experiment #1 and notice to Khellar Crawford's team | Section 2's two-condition design | T5 (truth pilot run) |
 | P7 | Owner cell for row 9 | Left empty | Nothing |
 | P9 | Provider keys and spending ceiling | None assumed | E12 |
-| P10 | Where the model client and run log live | Inside the suite directory until Ni rules. Codex prefers this. I recommended a package-level location for those two modules only | E11 (model client) |
+| P10 | Where the model client and run log live | Inside the suite directory until Charlie rules. Codex prefers this. I recommended a package-level location for those two modules only | E11 (model client) |
 
 ## 4. How two agents share one repository
 
@@ -76,14 +76,14 @@ Claude and Codex work in the same checkout on the same branch. A merge conflict 
    | `suites/semantic_strength/fixtures/scorer/` and `tests/test_fixture_expected.py` | Claude |
    | `suites/semantic_strength/data/*/items.jsonl`, `records.sha256`, `families.yaml`, `key.jsonl`, `disagreements.md` | Codex |
    | `suites/semantic_strength/data/*/labels_claude.jsonl` | Claude |
-   | `suites/semantic_strength/data/*/labels_ni.jsonl`, `rulings.md` | Ni |
+   | `suites/semantic_strength/data/*/labels_charlie.jsonl`, `rulings.md` | Charlie |
    | `suites/semantic_strength/truth/spec.md` and `truth/worked_examples/` | Claude |
    | `suites/semantic_strength/results/` | Codex |
    | `docs/dev_plans/*` | Whoever created the file |
-   | `README.md`, `LICENSE`, `docs/AI-eval-experiments.csv`, any file at the repository root | Ni. An agent asks before editing |
+   | `README.md`, `LICENSE`, `docs/AI-eval-experiments.csv`, any file at the repository root | Charlie. An agent asks before editing |
 
 2. **Stage by explicit path.** No `git add -A`, `git add .` or `git commit -a`. Those commands would include the other agent's half-written files.
-3. **No command that rewrites the working tree or history**: no `stash`, `reset`, `checkout` of paths, `rebase` or amend. Agents commit locally and do not push. Ni pushes.
+3. **No command that rewrites the working tree or history**: no `stash`, `reset`, `checkout` of paths, `rebase` or amend. Agents commit locally and do not push. Charlie pushes.
 4. **Commit messages start with the author and step**: `[codex] E2: scorer and replay runner`. The message body states what the next partner needs to know. The git log is the status record, so there is no shared status file to contend over.
 5. **Review comments go in the reviewer's own file**, `docs/dev_plans/semantic_strength_notes/<reviewer>_<step>.md`. The owner makes the change.
 6. **Taking turns** applies when a step lists another step as its input. The later step starts when the earlier step's commit is in the log.
@@ -94,9 +94,9 @@ Both agents can read every file in the checkout, so the record must not be in th
 
 1. Codex writes the records in a directory outside this repository.
 2. Codex commits `items.jsonl` (passages and questions, no answers) together with `records.sha256`, the SHA-256 hash of the records file.
-3. Ni writes `labels_ni.jsonl`. A Claude subagent started with no conversation history and given only the path to `items.jsonl` writes `labels_claude.jsonl`. Each label is a probability plus an optional note describing a second reading.
+3. Charlie writes `labels_charlie.jsonl`. A Claude subagent started with no conversation history and given only the path to `items.jsonl` writes `labels_claude.jsonl`. Each label is a probability plus an optional note describing a second reading.
 4. After both label files are committed, Codex commits `families.yaml`, `key.jsonl` and `disagreements.md`. The hash of `families.yaml` must equal the committed hash, which shows the record was not changed after the labels were seen.
-5. Ni writes a ruling for each disagreement in `rulings.md`: the passage, both readings, the decision and the reason.
+5. Charlie writes a ruling for each disagreement in `rulings.md`: the passage, both readings, the decision and the reason.
 
 The Claude session writing this plan has read the shortlist's worked examples and Codex's fixture targets, so it does not label.
 
@@ -140,17 +140,17 @@ Steps marked **ready** have no unmet input.
 | E2 **ready** | Codex | Section 6 formats | Parser, draw identifiers, the three methods, scorer, replay runner with resume | Codex's own tests pass. Replaying the fixture twice issues zero calls the second time |
 | E3 | Both | E1, E2 | E1's test run against E2's code | Every expected value matches. A mismatch is resolved by hand calculation, and the side that was wrong fixes its file |
 | E4 **ready** | Codex | None | Two families, one tier A and one tier B with a second speaker and a withdrawn revision: `data/dev_pair/items.jsonl`, `records.sha256` | Committed with no record in the checkout |
-| E5 | Ni, fresh Claude subagent | E4 | `labels_ni.jsonl`, `labels_claude.jsonl` | Both committed |
-| E6 | Codex, then Ni | E5 | Record reveal, `key.jsonl`, `disagreements.md`, then `rulings.md` | Hash matches. Every disagreement has a ruling |
+| E5 | Charlie, fresh Claude subagent | E4 | `labels_charlie.jsonl`, `labels_claude.jsonl` | Both committed |
+| E6 | Codex, then Charlie | E5 | Record reveal, `key.jsonl`, `disagreements.md`, then `rulings.md` | Hash matches. Every disagreement has a ruling |
 | E7 | Claude reviews Codex's code. Codex reviews Claude's fixture | E3 | Notes files, then fixes by the owners | No open review comment |
-| **Gate G1** | Ni | E3, E6, E7 | Go or revise | The scorer reproduces the hand-computed fixture, and the labelling procedure worked once from start to finish |
-| E8 **ready** | Ni | None | Ten more settings, each with an event and a speaker | Listed in `data/pilot/settings.md` |
-| E9 | Codex, Ni, fresh Claude subagent | E8, G1 | The remaining ten families through the section 5 procedure. Upward and downward revisions balanced across families | 48 items with rulings |
-| E10 | Codex drafts, Claude and Ni check | E9, P2 | Three question wordings per item, each checked to ask about the same speaker, event and time. Parser rules and item order seed fixed. One commit tagged `ss-pilot-freeze` | Tag exists. Nothing under `data/pilot/` changes after it |
+| **Gate G1** | Charlie | E3, E6, E7 | Go or revise | The scorer reproduces the hand-computed fixture, and the labelling procedure worked once from start to finish |
+| E8 **ready** | Charlie | None | Ten more settings, each with an event and a speaker | Listed in `data/pilot/settings.md` |
+| E9 | Codex, Charlie, fresh Claude subagent | E8, G1 | The remaining ten families through the section 5 procedure. Upward and downward revisions balanced across families | 48 items with rulings |
+| E10 | Codex drafts, Claude and Charlie check | E9, P2 | Three question wordings per item, each checked to ask about the same speaker, event and time. Parser rules and item order seed fixed. One commit tagged `ss-pilot-freeze` | Tag exists. Nothing under `data/pilot/` changes after it |
 | E11 | Codex | P10 | Model client behind one call interface, run log | One recorded call per provider replayed with zero new calls |
 | E12 | Codex | E10, E11, P1, P9 | 240 draws per model, the case-level table and the summary table | Tables in `results/`. The run log names the freeze commit |
 | E13 | All three | E12 | Each nonzero error classified as a model error, an unclear passage or a parser rejection | A short written note per error type |
-| **Gate G2** | Ni | E13 | Which tier B structures to multiply in the full set | Decision recorded |
+| **Gate G2** | Charlie | E13 | Which tier B structures to multiply in the full set | Decision recorded |
 
 ### Truth task
 
@@ -161,9 +161,9 @@ This track does not depend on E3 to E13 and runs alongside them.
 | T1 **ready** | Claude | Codex's two-source example | `truth/spec.md`: the verification condition and the track-record condition, with worked examples | See the content list below |
 | T2 | Codex | T1 | Independent recomputation of every worked example, objections in a notes file | Figures agree or the spec is corrected |
 | T3 | Codex | T2 | Generator, reference calculation, sentence templates, and four comparison calculations | Code reproduces every worked example |
-| T4 | Ni, fresh Claude subagent | T3 | Labels of speaker, event and stated probability for one passage from each distinct template, including swaps and complements | Labels match the generator's records, or the template is fixed |
+| T4 | Charlie, fresh Claude subagent | T3 | Labels of speaker, event and stated probability for one passage from each distinct template, including swaps and complements | Labels match the generator's records, or the template is fixed |
 | T5 | Codex | T3, T4, E11, P1, P6, P9 | 60 events run with all methods | Tables in `results/` |
-| **Gate G3** | Ni | T5 | Go or revise | Listed after the table |
+| **Gate G3** | Charlie | T5 | Go or revise | Listed after the table |
 
 **Content of T1.** The specification will define:
 
@@ -193,17 +193,17 @@ Planned in a separate document after G2 and G3, because G2 decides the mix of st
 
 | Decision | Chosen | Alternative | Advantage of the alternative | Why not chosen |
 | --- | --- | --- | --- | --- |
-| Commit workflow | Both agents commit to `main` in one checkout, with path ownership | A branch per task, merged by Ni | Branch history would show label-before-key order with no extra mechanism | Ni's ruling. The committed hash of the records gives the same evidence |
+| Commit workflow | Both agents commit to `main` in one checkout, with path ownership | A branch per task, merged by Charlie | Branch history would show label-before-key order with no extra mechanism | Charlie's ruling. The committed hash of the records gives the same evidence |
 | Keeping the record from labellers | Record outside the repository plus a committed hash | Record in the repository, labellers told not to open it | No extra step for Codex | Nothing would show the instruction was followed |
 | Parser | Bare number or percentage only | Take the single number found in a sentence | Fewer invalid responses | The parser would then be making an interpretation that differs between responses, and its choices would move scores |
 | Draws per item | Five, with one shared across methods | Seven independent draws | Methods' errors would be independent | 40% more calls. Per-item differences handle the dependence |
 | Truth task | Verification condition plus track-record condition | Printed report probabilities only | One specification, simplest reference | It repeats the calculation experiment #1 tests |
 | Truth task | Same | Track-record condition only | No overlap with experiment #1 | No hand-checkable fixture for the reference calculation |
 | First code | Parser, scorer and replay against recorded responses | Model client first | Real model output sooner | Scoring faults would be found only after money is spent |
-| Shared modules | Inside the suite until Ni rules on P10 | Package-level from the first commit | No later move | No second suite exists yet to shape the interface |
+| Shared modules | Inside the suite until Charlie rules on P10 | Package-level from the first commit | No later move | No second suite exists yet to shape the interface |
 
 ## 10. What each partner does first
 
-- **Ni**: answer P1, P2 and P9 when convenient. Start E8 (ten settings). Label the eight items when E4 lands.
+- **Charlie**: answer P1, P2 and P9 when convenient. Start E8 (ten settings). Label the eight items when E4 lands.
 - **Codex**: E2 and E4, in either order.
-- **Claude**: E1 and T1, on Ni's instruction to begin.
+- **Claude**: E1 and T1, on Charlie's instruction to begin.

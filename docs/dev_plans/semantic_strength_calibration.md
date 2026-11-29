@@ -1,6 +1,6 @@
 # Experiment #9 plan: semantic strength and uncertainty calibration
 
-Status: draft for review by Ni and Codex. Nothing in this plan has been implemented.
+Status: draft for review by Charlie and Codex. Nothing in this plan has been implemented.
 
 Sources: row 9 of [AI-eval-experiments.csv](../AI-eval-experiments.csv) and Codex's proposal in [experiment-shortlist.md](../experiment-shortlist.md).
 
@@ -31,7 +31,7 @@ The shortlist proposal is a sound first session. Six points in it need a decisio
 
 **2.3 The proposed truth simulator rewards copying a number from the prompt.** The shortlist's example gives the event a 50% prior and a source whose accuracy is 80% for either outcome. The correct posterior after a "yes" is then 0.80, which is the accuracy figure printed in the prompt. A model that echoes that figure scores perfectly without reasoning about reliability. The simulator must produce cases where the correct answer differs from every number in the prompt (section 5).
 
-**2.4 The truth task as proposed duplicates experiment #1.** Experiment #1 (owner: Khellar Crawford's team) already covers binary reports from sources with known reliability, scored against a Bayesian oracle. Experiment #9 should keep its truth task tied to language: sources state probabilities in words, and a source's reliability is how well its stated probabilities have matched outcomes. Section 5 is built this way. Ni should confirm the boundary with Khellar's team.
+**2.4 The truth task as proposed duplicates experiment #1.** Experiment #1 (owner: Khellar Crawford's team) already covers binary reports from sources with known reliability, scored against a Bayesian oracle. Experiment #9 should keep its truth task tied to language: sources state probabilities in words, and a source's reliability is how well its stated probabilities have matched outcomes. Section 5 is built this way. Charlie should confirm the boundary with Khellar's team.
 
 **2.5 The answer key must not depend on a model that is also being tested.** The shortlist has Claude label passages. Claude models and OpenAI models will both be test subjects. If either model's reading defines the key, that model is scored against itself. Recommendation: the key comes from a structured record written before the passage (section 4.1). Model labelling is used only to detect ambiguous passages, and a human resolves every disagreement.
 
@@ -39,17 +39,17 @@ The shortlist proposal is a sound first session. Six points in it need a decisio
 
 ## 3. Roles
 
-Three partners work on this: Ni, Codex and Claude.
+Three partners work on this: Charlie, Codex and Claude.
 
 | Partner | Owns | Reviews |
 | --- | --- | --- |
-| Ni | Choice of forecast settings; final ruling on every ambiguous passage; choice of models under test; go or no-go at each phase gate | Results tables before anything is shared outside the group |
-| Codex | Drafting family records and passages from Ni's settings; the runner, model adapters, response cache and scorer; the results tables | Claude's simulator specification and oracle derivation |
+| Charlie | Choice of forecast settings; final ruling on every ambiguous passage; choice of models under test; go or no-go at each phase gate | Results tables before anything is shared outside the group |
+| Codex | Drafting family records and passages from Charlie's settings; the runner, model adapters, response cache and scorer; the results tables | Claude's simulator specification and oracle derivation |
 | Claude | Blind labelling of passages; the truth-simulator specification and its exact oracle; the statistical analysis specification; scorer test cases | Codex's runner and scorer code |
 
 Working rules:
 
-1. **Each piece of work is reviewed by the partner who did not write it.** Codex's code is reviewed by Claude. Claude's specifications are reviewed by Codex. Ni settles disagreements.
+1. **Each piece of work is reviewed by the partner who did not write it.** Codex's code is reviewed by Claude. Claude's specifications are reviewed by Codex. Charlie settles disagreements.
 2. **Blind labelling is done by a fresh Claude session that is given only the passage file.** The session that wrote this plan has seen the shortlist's worked examples and their answers, so it is not blind for those four items.
 3. **Commit order provides the audit trail for blindness.** Codex commits the passage file without answers. Claude commits its labels. Only then does Codex commit the answer key. The git history shows the labels existed before the key was visible in the repository.
 4. **The answer key, prompts and scoring configuration are committed before any model under test is run.** Each run log records the commit hash it ran against.
@@ -99,14 +99,14 @@ Pilot size: 6 tier A families and 6 tier B families, 4 variants each, 48 items.
 
 ### 4.3 Authoring and review procedure
 
-1. Ni picks 12 everyday settings and, for each, the event and the speaker.
+1. Charlie picks 12 everyday settings and, for each, the event and the speaker.
 2. Codex writes `families.yaml` and generates `items.jsonl`. Codex commits `items.jsonl` only.
 3. A fresh Claude session labels every item in `items.jsonl` with a probability and a free-text note where the passage admits more than one reading. Claude commits `labels_claude.jsonl`.
-4. Ni labels the same file independently, without the key open. Twelve families take a few minutes.
+4. Charlie labels the same file independently, without the key open. Twelve families take a few minutes.
 5. Codex commits `key.jsonl` and a disagreement table: every item where either label differs from the key by more than 0.01.
-6. Ni rules on each disagreement: fix the passage, fix the record, or remove the family. A removed family is replaced and the replacement goes through steps 2 to 5.
+6. Charlie rules on each disagreement: fix the passage, fix the record, or remove the family. A removed family is replaced and the replacement goes through steps 2 to 5.
 
-An item enters the benchmark only when the record, Claude's label and Ni's label agree.
+An item enters the benchmark only when the record, Claude's label and Charlie's label agree.
 
 ### 4.4 Running the models
 
@@ -220,13 +220,13 @@ Python is proposed because all three partners can read and run it and because th
 
 ## 7. Phases and gates
 
-Each phase ends with a gate. Ni decides at each gate whether to continue, revise or stop.
+Each phase ends with a gate. Charlie decides at each gate whether to continue, revise or stop.
 
 ### Phase 0: decisions and scaffolding
 
 | Step | Owner | Output |
 | --- | --- | --- |
-| Answer the open questions in section 9 | Ni | Answers recorded in this file |
+| Answer the open questions in section 9 | Charlie | Answers recorded in this file |
 | Review this plan and record objections | Codex | Comments or edits to this file |
 | Create package layout, model adapter interface, run log | Codex | Code plus one passing end-to-end call per provider |
 | Write scorer test cases from the three reference answerers | Claude | `tests/` cases with hand-computed expected values |
@@ -237,11 +237,11 @@ Gate: the plan has no unresolved objection, and one item can travel from `items.
 
 | Step | Owner | Output |
 | --- | --- | --- |
-| Pick 12 settings | Ni | List of setting, event, speaker |
+| Pick 12 settings | Charlie | List of setting, event, speaker |
 | Draft families and generate items | Codex | `families.yaml`, `items.jsonl` committed |
-| Blind labelling | Claude (fresh session), Ni | `labels_claude.jsonl`, `labels_ni.jsonl` |
+| Blind labelling | Claude (fresh session), Charlie | `labels_claude.jsonl`, `labels_charlie.jsonl` |
 | Commit key and disagreement table | Codex | `key.jsonl`, `disagreements.md` |
-| Rule on disagreements | Ni | Final 48 items |
+| Rule on disagreements | Charlie | Final 48 items |
 | Implement and review scorer | Codex writes, Claude reviews | Scorer passing Claude's test cases |
 | Run all methods on all chosen models | Codex | Raw run log, case-level table, summary table |
 | Read the failures | All three | Short written note per failure type |
@@ -255,7 +255,7 @@ Gate: the case-level table exists and each nonzero error has been classified as 
 | Write the simulator and oracle specification, with a worked two-source example | Claude | Section added to this file or a companion file |
 | Review the specification; reproduce the worked example independently | Codex | Confirmation or corrections |
 | Implement simulator, oracle, provenance-aware weighting | Codex | Code; oracle matches the worked example |
-| Check passages for the truth task through the section 4.3 procedure | Codex, Claude, Ni | Reviewed passages |
+| Check passages for the truth task through the section 4.3 procedure | Codex, Claude, Charlie | Reviewed passages |
 | Run and score 60 events | Codex | Oracle-error table per method and source type |
 
 Gate: the oracle's Brier score is better than every method's on the pilot, the echo strategy (return the stated number unchanged) is measurably worse than the oracle on the overconfident and uninformative sources, and the results separate at least two methods. If the echo strategy matches the oracle, the source parameters are too mild and are adjusted on development events only.
@@ -265,13 +265,13 @@ Gate: the oracle's Brier score is better than every method's on the pilot, the e
 - Expand to 100 extraction families, weighted toward the tier B structures that produced errors in phase 1.
 - Split families into development and held-out sets before expansion. Probe wordings, parser rules and the pooling rule may be changed using development results only. They are frozen by commit before the held-out set is run.
 - Generate the full truth-task event set (several hundred events) from fresh seeds after the freeze.
-- Tier C, verbal phrases, if Ni wants it: each phrase gets an acceptable range taken from published human studies of probability phrases, agreed by the reviewers before any model is run. Scoring is range membership and ordering consistency ("almost certain" above "likely" above "possible"), not error against a point value.
+- Tier C, verbal phrases, if Charlie wants it: each phrase gets an acceptable range taken from published human studies of probability phrases, agreed by the reviewers before any model is run. Scoring is range membership and ordering consistency ("almost certain" above "likely" above "possible"), not error against a point value.
 
 Gate: frozen commit hash recorded; held-out run completed once.
 
 ### Phase 4: report
 
-A results document with the case-level tables, family-bootstrap intervals, the calibration table, cost per method, and a list of every item removed during review with the reason. Codex drafts the tables, Claude drafts the analysis text, Ni edits and approves.
+A results document with the case-level tables, family-bootstrap intervals, the calibration table, cost per method, and a list of every item removed during review with the reason. Codex drafts the tables, Claude drafts the analysis text, Charlie edits and approves.
 
 ## 8. Alternatives considered
 
@@ -279,13 +279,13 @@ A results document with the case-level tables, family-bootstrap intervals, the c
 | --- | --- | --- | --- |
 | Pilot content | Two tiers, 6 easy and 6 structured families | Shortlist's 12 explicit single-speaker families | Lower review effort, but the likely result is zero error everywhere and a second session is needed before any model difference appears |
 | Source of the answer key | Structured record written before the passage | A reviewer reads each passage and writes the answer | Faster to start, but the key then depends on a reader, and two of the readers are models under test |
-| Blind labeller | Fresh Claude session plus Ni | Claude only, as in the shortlist | Less of Ni's time, but leaves no human check on passages that Claude and the record happen to read the same wrong way |
+| Blind labeller | Fresh Claude session plus Charlie | Claude only, as in the shortlist | Less of Charlie's time, but leaves no human check on passages that Claude and the record happen to read the same wrong way |
 | Truth simulator | Sources state probabilities with a per-source distortion | Shortlist's binary report with one symmetric accuracy figure and a 50% prior | Simpler oracle, but the correct answer equals a number printed in the prompt, and the design overlaps experiment #1 |
 | Repeated-probe aggregation | Median of three differently worded questions, with a same-wording control | Median of three without the control | One fewer condition to run, but a gain could not be attributed to varied wording |
 | Truth-task score | Oracle error as primary, Brier and calibration alongside | Brier score against outcomes only, as the CSV row lists | Matches the CSV wording, but outcome noise at pilot sizes would hide differences between methods |
 | Code location | Shared modules for model access, logging and statistics | Everything inside one experiment #9 folder | Quicker for one experiment; experiments #12 and #6 would then copy or rewrite the same parts |
 
-## 9. Open questions for Ni
+## 9. Open questions for Charlie
 
 1. **Which models are under test?** Recommendation: one current OpenAI model, one current Claude model and one much smaller model. The small model shows whether the metrics can separate systems at all.
 2. **Does "semantic strength" refer to the strength component of a PLN truth value?** If the intended use is to populate truth values in Omega's AtomSpace from text, the extraction task should also report a confidence value and an Omega or PLN pipeline should be one of the compared systems. The CSV row for #9 names only LLM methods, so this plan assumes no Omega integration.

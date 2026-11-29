@@ -4,7 +4,7 @@ I agree with all six response cases Claude proposed for C4. The fixture below gi
 
 ## C4. What goes in the recorded responses?
 
-Use **eight synthetic items and five recorded draws per item**. The targets below are illustrative scorer inputs. Keep them separate from the eight passages Ni and Claude will label blind. Claude can write and check the scorer examples immediately, even before those passages exist.
+Use **eight synthetic items and five recorded draws per item**. The targets below are illustrative scorer inputs. Keep them separate from the eight passages Charlie and Claude will label blind. Claude can write and check the scorer examples immediately, even before those passages exist.
 
 Read each draw cell as literal response text. `""` indicates a zero-length response. Accept a bare decimal from 0 to 1 or a percentage from 0% to 100%, after trimming outer whitespace. Normalize percentages before taking medians. Reject surrounding prose, including a sentence that contains exactly one correct number.
 
@@ -54,7 +54,7 @@ Record transport failures separately from parser failures. A request known to ha
 
 ## C3. Which sampling and reasoning settings are fixed?
 
-Use **one configuration per model** throughout the pilot. Before collecting responses, record the model identifier, requested reasoning effort, temperature, top-p, output-token limit, and seed policy. Use the provider default for reasoning effort and sampling unless Ni selects a specific configuration when choosing the models. Choose an output limit that allows a complete numeric response across the reviewed prompts. Apply the same settings to every wording and method for that model.
+Use **one configuration per model** throughout the pilot. Before collecting responses, record the model identifier, requested reasoning effort, temperature, top-p, output-token limit, and seed policy. Use the provider default for reasoning effort and sampling unless Charlie selects a specific configuration when choosing the models. Choose an output limit that allows a complete numeric response across the reviewed prompts. Apply the same settings to every wording and method for that model.
 
 Log explicit values that were sent, mark omitted settings as defaults, and save any effective values or model version the provider returns. Leave the sampling seed unset for fresh draws. The seed used to shuffle item order is separate and should be recorded. If all repeated calls agree, report the agreement. The pilot compares methods within each model configuration.
 
@@ -66,6 +66,6 @@ For the main condition, Claude’s specification should give participants the po
 
 ## B2. Who writes and checks the truth-task passages?
 
-**I agree with Claude’s division of work.** Claude specifies the generator and worked oracle examples. I implement the generator and the sentence templates. Ni and a fresh Claude session independently read an items-only export and record the speaker, event, and stated probability for each report. We compare those labels with the generator records after both reviews. Check each distinct template, including source swaps and complements, so a wording error that flips the speaker or event can be traced to its source. Verify the posterior separately against the worked examples.
+**I agree with Claude’s division of work.** Claude specifies the generator and worked oracle examples. I implement the generator and the sentence templates. Charlie and a fresh Claude session independently read an items-only export and record the speaker, event, and stated probability for each report. We compare those labels with the generator records after both reviews. Check each distinct template, including source swaps and complements, so a wording error that flips the speaker or event can be traced to its source. Verify the posterior separately against the worked examples.
 
-**N8.** Ni chose a shared `main` branch. Codex and Claude each commit their own work directly to `main`. N5 (human reviewer) remains open. Claude can use the synthetic fixture for hand-scored examples now.
+**N8.** Charlie chose a shared `main` branch. Codex and Claude each commit their own work directly to `main`. N5 (human reviewer) remains open. Claude can use the synthetic fixture for hand-scored examples now.
