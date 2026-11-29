@@ -80,14 +80,10 @@ def extracted_reference(event, raw_reports):
     reports = {}
     for source in event["sources"]:
         name = source["name"]
-        raw = raw_reports[name]
-        parsed = parse_response(raw)
+        parsed = parse_response(raw_reports[name])
         if parsed["reject_reason"]:
             return {"value": None, "reject_reason": f"{name}: {parsed['reject_reason']}"}
-        # Use the original decimal for exact alphabet membership, even if two
-        # very close but distinct values round to the same floating-point value.
-        text = raw.strip()
-        reports[name] = Fraction(text.removesuffix("%").strip()) / (100 if text.endswith("%") else 1)
+        reports[name] = parsed["exact_value"]
     return weighted_reference(event, reports)
 
 

@@ -50,7 +50,7 @@ def metric_values(row, base, method):
         return scores
     change = answer - base_answer
     if row["variant"] in {"paraphrase", "irrelevant_context"}:
-        scores["invariance_gap"] = 100 * abs(change)
+        scores[row["variant"] + "_gap"] = 100 * abs(change)
     elif row["variant"] == "revision":
         target_change = row["expected"] - base["expected"]
         scores["revision_change_error"] = 100 * abs(change - target_change)
@@ -73,24 +73,17 @@ def bootstrap_interval(family_values, samples, seed):
 
 def metric_summary(rows, metric, samples, seed):
     common = [r for r in rows if all(metric in r["scores"][m] for m in METHOD_DRAWS)]
-    per_method = {}
+    per_item = {}
+    means = {}
+    total_families = len({row["family_id"] for row in rows})
     for method in METHOD_DRAWS:
-        per_item = {r["item_id"]: r["scores"][method].get(metric) for r in rows}
-        detail = {"per_item": per_item}
-        available = [x for x in per_item.values() if x is not None]
-        if metric == "extraction_error":
-            detail.update(n_answered=len(available), mean_over_answered=average(available),
-                          n_common=len(common), mean_over_common=average([per_item[r["item_id"]] for r in common]))
-        else:
-            detail["total_families"] = len({r["family_id"] for r in rows})
-            if metric == "revision_change_error":
-                detail["usable_families"] = len(available)
-            else:
-                detail["usable_families"] = {
-                    variant: sum(r["variant"] == variant and per_item[r["item_id"]] is not None for r in rows)
-                    for variant in ("paraphrase", "irrelevant_context")
-                }
-        per_method[method] = detail
+        values = {r["item_id"]: r["scores"][method].get(metric) for r in rows}
+        available = [x for x in values.values() if x is not None]
+        per_item[method] = values
+        means[method] = {
+            "n_usable": len(available), "mean_over_usable": average(available),
+            "n_common": len(common), "mean_over_common": average([values[r["item_id"]] for r in common]),
+        }
     comparisons = []
     for left, right in combinations(METHOD_DRAWS, 2):
         by_family = defaultdict(list)
@@ -100,20 +93,47 @@ def metric_summary(rows, metric, samples, seed):
         comparisons.append({
             "left": left, "right": right,
             "mean_difference_pp": average([v for values in by_family.values() for v in values]),
+            "eligible_families": len(by_family), "total_families": total_families,
             "family_bootstrap_95_pp": bootstrap_interval(by_family, samples, seed),
         })
-    return per_method, {"total": len(rows), "common_eligible": len(common), "comparisons": comparisons}
+    return per_item, means, {"total": len(rows), "common_eligible": len(common), "comparisons": comparisons}
 
 
 def summarize(rows, samples, seed):
     populations = {
         "extraction_error": rows,
-        "invariance_gap": [r for r in rows if r["variant"] in {"paraphrase", "irrelevant_context"}],
+        "paraphrase_gap": [r for r in rows if r["variant"] == "paraphrase"],
+        "irrelevant_context_gap": [r for r in rows if r["variant"] == "irrelevant_context"],
         "revision_change_error": [r for r in rows if r["variant"] == "revision"],
     }
-    summary = {"paired_differences": {}}
+    summary = {"metric_means": {}, "paired_differences": {},
+               "extraction_error": {}, "invariance_gap": {}, "revision_change_error": {}}
+    values = {}
+    means = summary["metric_means"]
     for name, population in populations.items():
-        summary[name], summary["paired_differences"][name] = metric_summary(population, name, samples, seed)
+        values[name], means[name], summary["paired_differences"][name] = metric_summary(
+            population, name, samples, seed)
+
+    # Preserve the case-level tables consumed by the original fixture.
+    total_families = len(populations["revision_change_error"])
+    for method in METHOD_DRAWS:
+        ext = means["extraction_error"][method]
+        summary["extraction_error"][method] = {
+            "per_item": values["extraction_error"][method],
+            "n_answered": ext["n_usable"], "mean_over_answered": ext["mean_over_usable"],
+            "n_common": ext["n_common"], "mean_over_common": ext["mean_over_common"],
+        }
+        summary["invariance_gap"][method] = {
+            "per_item": values["paraphrase_gap"][method] | values["irrelevant_context_gap"][method],
+            "usable_families": {v: means[v + "_gap"][method]["n_usable"]
+                                for v in ("paraphrase", "irrelevant_context")},
+            "total_families": total_families,
+        }
+        summary["revision_change_error"][method] = {
+            "per_item": values["revision_change_error"][method],
+            "usable_families": means["revision_change_error"][method]["n_usable"],
+            "total_families": total_families,
+        }
     summary["answers"] = {m: {r["item_id"]: r["answers"][m] for r in rows} for m in METHOD_DRAWS}
     summary["coverage"] = {m: {"answered": summary["extraction_error"][m]["n_answered"],
                                 "total": len(rows)} for m in METHOD_DRAWS}
