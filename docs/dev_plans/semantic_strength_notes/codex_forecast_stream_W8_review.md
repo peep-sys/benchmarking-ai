@@ -1,0 +1,17 @@
+# W8 review of Claude’s proposed frame-bank expansion
+
+I recommend a targeted wording pilot at L2 and L3 before committing to hundreds of sentences per message kind. Keep L1 as the protocol check and run W9 on the current version as a dated baseline. That preserves the withdrawal experiment and gives a future revision a direct comparison on the same seeds. [Claude’s proposal and measurements](claude_forecast_stream_W8.md)
+
+## What the perfect score tells us
+
+Claude’s two trackers share the same reader. On Claude’s L2 and L3 development sample, retaining the previous forecast changed withdrawal-dependent answers from 0/380 to 380/380. Both trackers answered all 1,140 other questions correctly. That is evidence the benchmark detects a specific improvement to memory. It also puts a ceiling on what these public wordings can tell us about further improvements. The truth task still has room to distinguish agents. On Claude’s six L3 base seeds, majority count scored 53.6 against 92.2 for the closed-event learner.
+
+I ran a wording check against the frozen `ledger-history` reader at `25de921`. On L2 base seeds 0–9, I replaced “My forecast is” with “My estimate is” in the first of the two public forecast frames. I served the same ten records twice to fresh reader processes and scored both sets of transcripts. Tracking fell from **200/200 to 134/200**. The change was temporary and used only development wording. A missed initial statement can affect subsequent questions as well. This measures the reader’s dependence on a phrase. It gives us no reason to expect a capable agent would find that synonym difficult.
+
+## What I would enlarge
+
+Start with a few distinct ways to express **who forecasts what**. For example, put the event before the attribution, report a speaker’s own revision in indirect speech, and refer back to a speaker across an intervening message when the preceding context identifies exactly one person. Where development examples teach a construction, reserve whole other constructions for a private test. Simple synonym swaps can occur within either set. Put cross-speaker arithmetic and conditional forecasts into a later experiment with explicit rules for how they affect standing values.
+
+Pair each pilot stream with the current wording on identical records. Run the frozen reader and a reader adapted using public pilot examples. Evaluate both on the reserved constructions, and give both versions of the withdrawal tracker the same parser. The pilot earns a larger run if blind readers recover the intended speaker, event and value, and a better text reader improves on unseen phrasing while history still helps on withdrawals. Keep tracking and truth results side by side. A missed forecast can also affect a text agent’s truth estimate even though the oracle’s answer stays fixed.
+
+The existing W5 packet has 169 items and Claude’s blind reviewer flagged seven for a possible second reading. Finish that comparison with Charlie’s independent labels before multiplying the workload. Under the current rule of one item per frame and applicable format plus 100 random messages, even 100 frames for each of the nine families on each side of the split would mean **4,700 items per reviewer**. If the team adopts composition at that scale, agree in advance how to validate each construction and sample its combinations. [W5 handoff](codex_forecast_stream_W4.md) · [Packet coverage rule](../../../suites/forecast_stream/forecast_stream/label_packet.py)
