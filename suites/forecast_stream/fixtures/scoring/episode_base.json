@@ -2,11 +2,6 @@
  "schema": 1,
  "episode_id": "fixture-base",
  "level": "fixture",
- "type_list": [
-  "careful",
-  "contrary",
-  "uninformative"
- ],
  "counterpart": null,
  "sources": [
   {

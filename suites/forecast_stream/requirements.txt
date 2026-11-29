@@ -1,0 +1,3 @@
+# Needed by forecast_stream/reference.py (the closed-event learner) only.
+# The generator, server, scorer and text-only agents use the standard library.
+numpy

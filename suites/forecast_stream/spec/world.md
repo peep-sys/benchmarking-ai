@@ -31,7 +31,7 @@ Every probability is a string with two decimal places, such as `"0.75"`. Identif
 }
 ```
 
-`state` is 1 to 5. `counterpart` is null for a base episode. Otherwise it is `{"kind": "reworded" | "padded" | "altered", "base_episode_id": "...", "changed_statement_id": "st0031", "changed": true}`, where the last two fields appear only for `altered` and `changed` is false when the redrawn value equals the original.
+`state` is 1 to 5. `level` is `L1`, `L2`, `L3` or `fixture`. The level `fixture` marks a hand-written episode: it uses the three-type list and is exempt from the sizes and minimum counts of section 2. `counterpart` is null for a base episode. Otherwise it is `{"kind": "reworded" | "padded" | "altered", "base_episode_id": "...", "changed_statement_id": "st0031", "changed": true}`, where the last two fields appear only for `altered` and `changed` is false when the redrawn value equals the original.
 
 ### Messages
 
@@ -304,7 +304,7 @@ All values are in `world_examples.json` as exact fractions.
 
 `L-empty` shows why records matter at L1 and L2: with careful, contrary and uninformative equally likely, a single report from an unknown source leaves the answer at exactly 0.5.
 
-Three of the learner examples also give the value from updating each source separately and multiplying, which is wrong. `L-one-resolved` gives 0.626713 that way against the correct 0.579012.
+Some learner examples also give a comparison value under the name `per_source_calculation_for_comparison`. It takes each source's type probabilities from the joint belief and then multiplies them as if the sources were independent when predicting. `L-one-resolved` gives 0.626713 that way against the correct 0.579012. A third calculation, which learns each source from its own record alone and never forms the joint belief, gives 0.618156 on that example (Codex's figure). Both are wrong, and neither is used by any reference agent.
 
 ## 8. Measurements on this specification
 
@@ -312,7 +312,7 @@ I simulated 30 episodes per level with a simplified ordering of closures and res
 
 Truth skill is 100 × (1 − loss / loss of always answering 0.5), with loss the summed squared distance from the full oracle.
 
-| Level | Truth questions | Closed-event learner | Updating each source separately | Copy the forecast |
+| Level | Truth questions | Closed-event learner | Joint belief, then sources multiplied as independent | Copy the forecast |
 | --- | --- | --- | --- | --- |
 | L1 | 180 | 30.6 | 30.5 | −58.1 |
 | L2 | 600 | 43.9 | 43.0 | −89.3 |
@@ -332,7 +332,7 @@ Findings:
 
 1. **Records matter.** Skill rises steeply with record length at every level, and copying the forecast is far below the learner. This was the failure of the first truth specification, and it does not recur.
 2. **At L3 the learner reaches 99 once records are long.** With ten sources and 60 events the types become nearly certain. A reader who knows the tables is then almost the full oracle. The agent does not know the tables, so this is not yet evidence that L3 is too easy, but it is the first number to look at when the group's agents are run. The parameters that lower it are fewer events per source and reliability that changes, which is planned for L5.
-3. **Joint and separate updating differ little on average.** The joint calculation is correct and the separate one is not, and single questions differ by several points as the examples show. Over a level the difference is under one point of skill.
+3. **Treating the sources as independent at prediction time changes little on average.** The joint calculation is correct and the independent one is not, and single questions differ by several points as the examples show. Over a level the difference is under one point of skill.
 4. **Cost.** The direct joint calculation at L3 holds 5^10 = 9,765,625 weights. With numpy it takes about 3 seconds per episode on this machine. In plain Python it would take hours. L1 and L2 have 27 and 729 assignments and need no library.
 
 **Consequence for dependencies.** The suite so far uses only the standard library. The closed-event learner at L3 needs numpy. Charlie approved numpy for L1 to L3 on 2026-11-29. It is a dependency of the reference code only. The server, the scorer and the text-only agents stay on the standard library. The method for L4 and L5, where the number of assignments is too large for any array, is decided in their own plan.

@@ -2,11 +2,6 @@
  "schema": 1,
  "episode_id": "fixture-padded",
  "level": "fixture",
- "type_list": [
-  "careful",
-  "contrary",
-  "uninformative"
- ],
  "counterpart": {
   "kind": "padded",
   "base_episode_id": "fixture-base"

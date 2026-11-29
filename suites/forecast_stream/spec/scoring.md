@@ -113,7 +113,7 @@ The fixture has one unit and tests no interval.
 
 ## 7. The fixture
 
-`episode_base.json` has 28 messages, three sources (careful, contrary and uninformative) and five events. It uses a level named `fixture` and names its type list in a `type_list` field.
+`episode_base.json` has 28 messages, three sources (careful, contrary and uninformative) and five events. Its level is `fixture`, which the world specification defines as using the three-type list.
 
 | File | Purpose |
 | --- | --- |
