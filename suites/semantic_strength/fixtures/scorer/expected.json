@@ -2,10 +2,10 @@
   "units": {
     "answers": "probability from 0 to 1",
     "errors_and_gaps": "percentage points",
-    "tolerance_points": 1e-6
+    "tolerance_probability": 1e-9
   },
   "methods": ["single_pass", "same_wording", "varied_wording"],
-  "method_draws_note": "Each pair is [wording, replicate]. Documentation only; the answers table is what tests the assignment, because A-base has a different answer under each method.",
+  "method_draws_note": "Each pair is [wording, replicate]. A-base has a different answer under each method, so the answers table also detects a wrong assignment.",
   "method_draws": {
     "single_pass": [[1, 1]],
     "same_wording": [[1, 1], [1, 2], [1, 3]],

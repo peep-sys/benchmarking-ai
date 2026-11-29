@@ -2,21 +2,19 @@
 
 Owner: Claude. The scorer under test is Codex's.
 
-The test needs two callables from the package at suites/semantic_strength/semantic_strength:
+The test calls two functions from the package at suites/semantic_strength/semantic_strength:
 
     semantic_strength.parser.parse_response(raw_text: str) -> mapping
         with keys "value" (float from 0 to 1, or None) and "reject_reason"
         (None, "empty", "not_numeric" or "out_of_range").
 
     semantic_strength.score.score_files(draws_path, key_path) -> mapping
-        with the same keys and nesting as fixtures/scorer/expected.json,
-        for these keys: rejected_draws, valid_draw_count, total_draw_count,
-        answers, coverage, common_items, extraction_error, invariance_gap,
-        revision_change_error, cost. Method names are those in
-        semantic_strength.draws.METHOD_DRAWS.
+        with the same keys and nesting as fixtures/scorer/expected.json
+        for these keys: method_draws, rejected_draws, valid_draw_count,
+        total_draw_count, answers, coverage, common_items, extraction_error,
+        invariance_gap, revision_change_error, cost.
 
-Until those exist, the tests that need them are skipped and the tests of the
-fixture's own consistency still run.
+Both are imported at module load, so a broken import fails the suite.
 
 Run from suites/semantic_strength:  python3 -m unittest discover -s tests -v
 """
@@ -31,23 +29,19 @@ SUITE = Path(__file__).resolve().parent.parent
 FIXTURE = SUITE / "fixtures" / "scorer"
 sys.path.insert(0, str(SUITE))
 
+from semantic_strength.parser import parse_response  # noqa: E402
+from semantic_strength.score import score_files  # noqa: E402
+
 EXPECTED = json.loads((FIXTURE / "expected.json").read_text())
 PARSER_CASES = json.loads((FIXTURE / "parser_cases.json").read_text())["cases"]
-TOLERANCE_POINTS = EXPECTED["units"]["tolerance_points"]
-# Answers are probabilities; one percentage point is 0.01.
-TOLERANCE_PROBABILITY = TOLERANCE_POINTS / 100
+# Absolute bounds from section 6 of the execution plan: 1e-9 on a probability,
+# which is 1e-7 in percentage points.
+TOLERANCE_PROBABILITY = EXPECTED["units"]["tolerance_probability"]
+TOLERANCE_POINTS = TOLERANCE_PROBABILITY * 100
 
 
 def read_jsonl(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line]
-
-
-def load(module_name, attribute):
-    try:
-        module = __import__(module_name, fromlist=[attribute])
-        return getattr(module, attribute)
-    except (ImportError, AttributeError) as error:
-        raise unittest.SkipTest(f"{module_name}.{attribute} is not available yet: {error}")
 
 
 class FixtureConsistency(unittest.TestCase):
@@ -89,7 +83,6 @@ class FixtureConsistency(unittest.TestCase):
 
 class Parser(unittest.TestCase):
     def test_parser_cases(self):
-        parse_response = load("semantic_strength.parser", "parse_response")
         for case in PARSER_CASES:
             with self.subTest(raw_text=case["raw_text"]):
                 result = parse_response(case["raw_text"])
@@ -98,11 +91,10 @@ class Parser(unittest.TestCase):
                     self.assertIsNone(result["value"])
                 else:
                     self.assertTrue(
-                        math.isclose(result["value"], case["value"], abs_tol=TOLERANCE_PROBABILITY)
+                        math.isclose(result["value"], case["value"], rel_tol=0, abs_tol=TOLERANCE_PROBABILITY)
                     )
 
     def test_fixture_draws(self):
-        parse_response = load("semantic_strength.parser", "parse_response")
         rejected = EXPECTED["rejected_draws"]
         valid = 0
         for d in read_jsonl(FIXTURE / "draws.jsonl"):
@@ -116,7 +108,6 @@ class Parser(unittest.TestCase):
 class Scorer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        score_files = load("semantic_strength.score", "score_files")
         cls.got = score_files(FIXTURE / "draws.jsonl", FIXTURE / "key.jsonl")
 
     def assert_matches(self, got, expected, tolerance, path):
@@ -133,66 +124,7 @@ class Scorer(unittest.TestCase):
         elif isinstance(expected, (int, float)):
             self.assertIsNotNone(got, path)
             self.assertTrue(
-                math.isclose(got, expected, abs_tol=tolerance), f"{path}: got {got}, expected {expected}"
-            )
-        elif isinstance(expected, list):
-            self.assertEqual(sorted(got), sorted(expected), path)
-        else:
-            self.fail(f"{path}: unhandled expected type {type(expected)}")
-
-    def test_rejected_draws_exist(self):
-        ids = {d["draw_id"] for d in self.draws}
-        for draw_id in EXPECTED["rejected_draws"]:
-            self.assertIn(draw_id, ids)
-
-
-class Parser(unittest.TestCase):
-    def test_parser_cases(self):
-        parse_response = load("semantic_strength.parser", "parse_response")
-        for case in PARSER_CASES:
-            with self.subTest(raw_text=case["raw_text"]):
-                result = parse_response(case["raw_text"])
-                self.assertEqual(result["reject_reason"], case["reject_reason"])
-                if case["value"] is None:
-                    self.assertIsNone(result["value"])
-                else:
-                    self.assertTrue(
-                        math.isclose(result["value"], case["value"], abs_tol=TOLERANCE_PROBABILITY)
-                    )
-
-    def test_fixture_draws(self):
-        parse_response = load("semantic_strength.parser", "parse_response")
-        rejected = EXPECTED["rejected_draws"]
-        valid = 0
-        for d in read_jsonl(FIXTURE / "draws.jsonl"):
-            with self.subTest(draw_id=d["draw_id"]):
-                result = parse_response(d["raw_text"])
-                self.assertEqual(result["reject_reason"], rejected.get(d["draw_id"]))
-                valid += result["value"] is not None
-        self.assertEqual(valid, EXPECTED["valid_draw_count"])
-
-
-class Scorer(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        score_files = load("semantic_strength.score", "score_files")
-        cls.got = score_files(FIXTURE / "draws.jsonl", FIXTURE / "key.jsonl")
-
-    def assert_matches(self, got, expected, tolerance, path):
-        """Compare nested mappings. Numbers use the tolerance; None means no usable value."""
-        if isinstance(expected, dict):
-            self.assertIsInstance(got, dict, path)
-            self.assertEqual(set(got), set(expected), path)
-            for name, value in expected.items():
-                self.assert_matches(got[name], value, tolerance, f"{path}.{name}")
-        elif expected is None:
-            self.assertIsNone(got, path)
-        elif isinstance(expected, bool) or isinstance(expected, str):
-            self.assertEqual(got, expected, path)
-        elif isinstance(expected, (int, float)):
-            self.assertIsNotNone(got, path)
-            self.assertTrue(
-                math.isclose(got, expected, abs_tol=tolerance), f"{path}: got {got}, expected {expected}"
+                math.isclose(got, expected, rel_tol=0, abs_tol=tolerance), f"{path}: got {got}, expected {expected}"
             )
         elif isinstance(expected, list):
             self.assertEqual(sorted(got), sorted(expected), path)

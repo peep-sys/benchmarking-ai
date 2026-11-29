@@ -8,7 +8,7 @@ Machine-readable versions of every worked example are in [worked_examples/exampl
 
 A source makes a forecast about an event. The reader also knows something about how that source's past forecasts turned out. The reader must say how likely the event is.
 
-A reader who repeats the source's number is trusting the source completely. A reader who ignores the source is trusting it not at all. The correct answer lies between, and where it lies depends on the source's record. The task measures whether a method lands in the right place.
+A reader who repeats the source's number is trusting the source completely. A reader who ignores the source is trusting it not at all. With one source, the correct answer depends on the source's record and usually falls between those two. With two sources that agree, it can move further from the prior than either source alone would justify. The task measures whether a method lands in the right place.
 
 The task has two conditions.
 
