@@ -1,0 +1,11 @@
+{
+  "forecast": ["{speaker} wrote, “My forecast is {estimate}.”", "A forecast from {from_speaker} reads, “I give it {estimate}.”"],
+  "absolute_revision": ["{speaker} wrote, “My revised forecast is {estimate}.”", "An update from {from_speaker} reads, “I now give it {estimate}.”"],
+  "relative_revision": ["{speaker} wrote about {event}, “{operation}”", "An update from {from_speaker} on {event} reads, “{operation}”"],
+  "withdrawal": ["{speaker} wrote about {event}, “I take back my last change.”", "A correction from {from_speaker} on {event} reads, “I withdraw my most recent revision.”"],
+  "hearsay": ["{reporter} recalls hearing {subject} give {estimate}.", "According to {reporter}, {subject} gave {estimate}."],
+  "unrelated": ["{attribution}The noticeboard has been repainted.", "{attribution}There is fresh paint on the noticeboard."],
+  "unrelated_number": ["{attribution}The café ordered {count} chairs.", "{attribution}An order for {count} chairs came from the café."],
+  "closure": ["Forecasting has closed on {event}.", "The forecast book is now closed for {event}."],
+  "resolution": ["The result is in for {event}. The event {outcome}.", "The final report on {event} says the event {outcome}."]
+}
