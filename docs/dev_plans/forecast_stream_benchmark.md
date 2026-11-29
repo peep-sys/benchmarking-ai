@@ -2,6 +2,8 @@
 
 Written by Claude on 2026-11-29 for Charlie and Codex. This plan replaces [the execution plan](semantic_strength_execution_plan.md). The working rules for two agents sharing one checkout (sections 4 and 5 of that plan) stay in force and are not repeated here.
 
+**Revision 2, 2026-11-29.** This revision takes in [Codex's review](semantic_strength_notes/codex_forecast_stream_review.md). Claude's reply, with the recomputed examples, is in [the response note](semantic_strength_notes/claude_forecast_stream_response.md). The changes are: the truth loss is squared distance and not absolute distance; the learner reference uses the joint evidence of events that several sources forecast; level sizes are derived from what each event must contain; unanswered questions are scored; counterparts are keyed by stable identifiers; privileged reference agents are separated from text-only ones; a pair of text-only trackers demonstrates that a design change moves the score; the reference tables come before gate S1.
+
 ## 1. Why the plan changed
 
 Charlie set the target on 2026-11-29:
@@ -35,7 +37,7 @@ Difficulty is set by parameters: the length of the log, the number of speakers a
 
 ### Why this meets the target
 
-- **A perfect truth score is unreachable.** The top of the truth scale is an oracle that knows every source's hidden reliability. The agent must estimate reliability from a finite record, so its expected score is strictly below the oracle's.
+- **A perfect truth score is unreachable in expectation.** The top of the truth scale is an oracle that knows every source's hidden reliability. The agent must estimate reliability from a finite record, so its expected loss is above the oracle's. On a single short run an agent can match the oracle by chance, which is why results are reported over a fixed set of episodes per level.
 - **A perfect tracking score is reachable in principle and hard at scale.** Every tracking answer is exact. Getting all of them right in a log of several thousand messages requires the agent to keep an accurate record of every speaker's current forecast on every open event. That is a property of the agent's memory and belief-tracking design.
 - **The score is graded.** Each scale runs from simple code baselines to the oracle, at each level. An agent change shows up as movement on a level it previously failed.
 
@@ -78,10 +80,10 @@ How far below the top today's agents land is unknown until Charlie's group runs 
 | r | A report: a source's standing forecast for an event at the moment the event closes, on a grid from 0.05 to 0.95 in steps of 0.05 |
 | t | A source's type: a table giving the probability of each report in each hidden state |
 | P(r \| w, t) | The entry of type t's table for report r in state w |
-| H_s | The record of source s at some point in the log: its closing reports on resolved events, each with the outcome |
+| H | The visible history at the moment of a question: every closing report on every closed event, each tagged with its event identifier and source, and the outcome of every resolved event |
 | q | The agent's answer to a truth question |
-| q_full | The full oracle's answer: the event probability given every closing report and the true type of every source |
-| q_learn | The learner reference's answer: the event probability given every closing report and every source's record, knowing the list of possible types and not which source has which |
+| q_full | The full oracle's answer: the event probability given the closing reports on that event and the true type of every source |
+| q_learn | The learner reference's answer: the event probability given H, knowing the list of possible types and the rule that assigns them, and not which source has which |
 
 ### How an event is generated
 
@@ -90,7 +92,21 @@ How far below the top today's agents land is unknown until Charlie's group runs 
 3. The generator builds each source's path of statements so that it ends at r. Earlier values on the path are drawn from a fixed distribution that depends only on r. Given r, the earlier values carry no information about w or t.
 4. The outcome is drawn with probability θ_w.
 
+Each source's type is drawn independently and uniformly from the level's list of types when the episode is generated. The learner reference uses that same rule as its starting belief.
+
 Step 3 keeps the two question kinds separate. Tracking questions may be asked at any time and concern whatever the standing forecast is at that moment. Truth questions are asked only after the event closes and before it resolves, so the evidence for them is the set of closing reports.
+
+### Why the learner reference treats sources jointly
+
+Two sources often forecast the same event. Their reports then depend on one shared hidden state, and the outcome is one observation and not two. A calculation that updates each source's type separately and multiplies the results counts that outcome twice and ignores what the agreement between the two reports reveals.
+
+Codex's example shows the size of the error. There are two states with event probabilities 0.2 and 0.8, equally likely. Each of two sources is equally likely to report the state faithfully or to reverse it. Both report "high" on a first event, and the event happens. A mixed pair could not have produced two equal reports, so the pair is either both faithful (probability 0.8) or both reversing (0.2). When both report "high" on a second event, the correct forecast is 0.8 × 0.8 + 0.2 × 0.2 = 0.68. Updating each source separately gives 13/17, about 0.765.
+
+The learner reference therefore keeps one belief over the whole assignment of types to sources. Each closed event multiplies that belief by the probability of its closing reports, summed over the event's hidden state, and a resolved event includes the outcome inside that sum. A closed event that has not resolved still contributes, because sources that agree or disagree reveal something about their types before any outcome arrives. The learner reference does not use standing forecasts on events that are still open. The world specification states this restriction beside the formula.
+
+With 10 sources and 5 types there are about 9.8 million assignments. Step W1 measures the cost of the exact calculation at L3 before the plan promises a running time for it.
+
+Whether and when a truth question is asked must not depend on the event's hidden state or outcome, and neither may the wording of any message. The generator draws the question schedule from the visible structure of the log only.
 
 ### Source types
 
@@ -128,9 +144,11 @@ Every row is a parameter the generator accepts on its own. The named levels are 
 
 | Parameter | L1 | L2 | L3 | L4 | L5 |
 | --- | --- | --- | --- | --- | --- |
-| Messages | 40 | 150 | 500 | 2,000 | 8,000 |
 | Sources | 3 | 6 | 10 | 20 | 40 |
-| Events | 6 | 20 | 60 | 200 | 800 |
+| Events, all of which close and resolve | 6 | 20 | 60 | 200 | 800 |
+| Sources per event, mean | 2 | 2 | 2.5 | set in W12 | set in W12 |
+| Statements per source per event, mean | 1.5 | 2 | 2.5 | set in W12 | set in W12 |
+| Messages, derived, approximate | 33 | 170 | 825 | several thousand | tens of thousands |
 | Events open at once, at most | 2 | 4 | 8 | 15 | 30 |
 | Revision kinds | absolute | + withdrawal | + relative | + relative to another speaker | same |
 | Hearsay share of messages | 0 | 5% | 10%, some out of date | 15% | 15% |
@@ -141,6 +159,10 @@ Every row is a parameter the generator accepts on its own. The named levels are 
 | Reliability changes during the episode | no | no | no | no | yes |
 | Groups of sources that copy one member | no | no | no | no | yes |
 | Questions | 12 | 40 | 120 | 400 | 1,200 |
+
+Questions are not messages and do not count toward any share. The hearsay and unrelated shares are fractions of all messages. The number of messages is a result and not an input: forecasts and revisions number events × sources per event × statements per source per event, each event adds one closure and one resolution, and hearsay and unrelated messages are added until they reach their shares. For L3 that is 375 statements and 120 closures and resolutions, which are 60% of the log, so the log has about 825 messages. The first draft of this table fixed L3 at 500 messages, which left one statement per event after the other kinds were counted.
+
+The generator fills the required cases first: every event has its forecasts, each level's revision kinds appear at a stated minimum rate, and a stated share of events has two or more sources. Step W3 reports counts from generated logs: statements of each kind, truth questions whose sources have at least one resolved event behind them, and tracking questions that depend on each difficulty in the breakdown.
 
 The first build covers L1 to L3. L4 and L5 add world features whose oracle needs its own specification, and they are built after L1 to L3 have reference scores.
 
@@ -161,7 +183,9 @@ END BRIEFING
 QUESTION q-0007: What probability does Ravi currently give for the 9 a.m. ferry sailing on time? Answer with one number from 0 to 1.
 ```
 
-After a `QUESTION` line the server waits for one line of the form `q-0007 0.75` and then continues. The agent cannot read ahead of an unanswered question. A Python class offers the same steps to an agent that runs in the same process.
+After a `QUESTION` line the server waits for one line of the form `q-0007 0.75` and then continues. The agent cannot read ahead of an unanswered question. Scored runs use this text boundary. A Python class offers the same steps inside one process for development by the suite's authors, and its results are not reported as scores.
+
+The agent may keep and reread everything the server has sent it in the current episode, and may store anything it derives. Each episode, including each counterpart, starts with nothing carried over from another episode. The agent-facing guide states the limits on time and storage that Charlie's group chooses, so that two versions of an agent are compared under the same limits.
 
 The server writes a transcript: every message sent, every answer received and the time of each. Scoring reads the transcript and regenerates the key from the episode's level and seed.
 
@@ -175,13 +199,17 @@ The generator, the frames and the seeds are in the repository. An agent that can
 
 1. The agent under test runs where it can reach the server's text and nothing else in this repository.
 2. An episode is addressed by an opaque identifier. A private file maps identifiers to level and seed. Charlie's group keeps the mapping for evaluation episodes out of the repository.
-3. The frame bank is split. Development episodes use the development frames. Evaluation episodes also use frames that appear in no development episode, so a parser written against the development wording fails on part of the evaluation wording.
+3. The frame bank is split. Development episodes use the development frames. Evaluation episodes also use frames that appear in no development episode, so a parser written against the development wording fails on part of the evaluation wording. The evaluation frames are kept with the private mapping and are not committed. A frame that agent developers can read is not held out.
+
+The source-type tables are in the published specification, so an agent's developers can know them in advance. The private seeds protect which source has which type in a given episode. They do not protect the tables.
 
 ## 5. Scoring
 
 ### Tracking scale
 
-For each tracking question, the error is the absolute difference between the answer and the key in percentage points. An unanswered question counts as the worst possible error for that question.
+For each tracking question, the error is the absolute difference between the answer and the key in percentage points.
+
+Every scheduled question counts in every score, on both scales. A question with an invalid answer, and every question after the point where an agent stops, receives the largest loss an answer could have earned on it: for a key k, the distance from k to whichever of 0 and 1 is further away. The report shows coverage, the share of scheduled questions with a valid answer. An agent that answers one easy question and stops is scored on all of them.
 
 - **Tracking score**: the share of tracking questions answered within 0.5 points of the key. Reported from 0 to 100.
 - **Mean tracking error**, in points.
@@ -189,8 +217,9 @@ For each tracking question, the error is the absolute difference between the ans
 
 ### Truth scale
 
-- **Truth skill**: 100 × (L_base − L_agent) / (L_base − L_full), where L is the mean absolute difference from q_full over truth questions, L_base is that loss for a fixed answer of 0.5, and L_full is zero. An agent that always answers 0.5 scores 0. The full oracle scores 100.
-- **Learner reference line**: the truth skill of q_learn on the same episode, computed by the suite. It marks what is attainable by a reader who knows the list of types and learns each source from its record. An agent is not given the list, so the line is a reference and not a ceiling.
+- **Truth loss**: the squared difference (q − q_full)², summed over the truth questions of all episodes in the level's fixed set. Squared distance is used because the answer that minimises its expected value is the event probability given what the agent has seen, which is what the question asks for. Absolute distance is minimised by a median instead. In Codex's example the visible history leaves an 80% chance that q_full is 0.30 and a 20% chance that it is 0.80. The event probability is 0.40. Under absolute distance, answering 0.40 costs 0.16 in expectation and answering 0.30 costs 0.10, so the better answer scores worse. Under squared distance 0.40 costs 0.04 and 0.30 costs 0.05. The expected squared distance also equals the agent's expected Brier score minus the full oracle's, so the low-noise score and the outcome-based score measure the same quantity.
+- **Truth skill**: 100 × (1 − L_agent / L_base), where L_agent is the agent's summed truth loss and L_base is the summed truth loss of a fixed answer of 0.5 on the same questions. The sums are taken over the whole set before dividing. An agent that always answers 0.5 scores 0 and the full oracle scores 100. If L_base is zero, which happens in a breakdown cell where every q_full is 0.5, the report gives the raw loss and marks skill as undefined.
+- **Learner reference line**: the truth skill of q_learn on the same episode, computed by the suite. It marks what is attainable by a reader who knows the list of types and learns the sources jointly from the visible history. The gap between it and 100 is the cost of the types being hidden. An agent is not given the list, so the line is a reference and not a ceiling.
 - **Brier score** against outcomes, shown beside the Brier scores of q_full and q_learn, and a calibration table grouping questions by q.
 - **Breakdown** by the true type of the sources involved, by length of their records at the time of the question, and by number of sources on the event.
 
@@ -200,28 +229,45 @@ Three kinds of counterpart share one underlying log:
 
 - **Reworded**: every message rendered with a different frame and number format.
 - **Padded**: additional unrelated messages inserted.
-- **Altered**: one forecast value changed.
+- **Altered**: one statement's value changed.
 
-For reworded and padded pairs, the report is the mean absolute difference between the agent's answers to matching questions. The correct difference is zero. For altered pairs, the report is the error in the agent's change against the key's change, on the questions the alteration affects, and the mean absolute change on the questions it does not affect.
+Every event, source, statement and question has a stable identifier in the records, and questions in a base episode and its counterparts are matched by identifier and never by position. The key of every counterpart is recomputed from its own records. Two cases make this necessary. An altered early statement can be replaced or withdrawn before the event closes, so a tracking key changes and the truth key does not. An altered closing report changes the truth key for its event and, once the event resolves, the learner reference's answers on later events.
+
+An altered closing report is drawn from the source's own table for the event's hidden state, with the state, the types and the outcome held fixed, and the statements leading to it are rebuilt. A value forced by hand could have probability zero under the source's type, and then no correct truth answer exists. The record notes whether the new draw differs from the original.
+
+For reworded and padded pairs, the report is the mean absolute difference between the agent's answers to matching questions. The correct difference is zero. For altered pairs, the report is the error in the agent's change against the key's change, on the questions whose key changed, and the mean absolute change on the questions whose key did not.
 
 ### Reference agents
 
-These are code, contain no model, and run in seconds. The suite publishes their scores at every level.
+These are code and contain no model. The suite publishes their scores at every level. They fall in two groups by what they are allowed to read.
 
-| Reference agent | Purpose |
+Privileged reference agents read the episode's records, which no submitted agent sees. They write the same answer transcript as any agent through an adapter that only the evaluator runs.
+
+| Privileged reference agent | Reads | Purpose |
+| --- | --- | --- |
+| Full oracle | Records and true types | Top of the truth scale |
+| Learner reference | Records of closing reports and outcomes, without types | Attainable reference on the truth scale |
+| Key reader | Records | Returns the tracking key. Confirms the tracking scale tops out at 100 |
+
+Text-only reference agents connect to the server and read the same text a submitted agent reads.
+
+| Text-only reference agent | Purpose |
 | --- | --- |
-| Full oracle | Top of the truth scale |
-| Learner reference | Attainable reference on the truth scale |
-| Key reader | Returns the tracking key. Confirms the tracking scale tops out at 100 |
 | Always 0.5 | Bottom of the truth scale |
 | Copy the forecast | Truth answer is the mean of the closing reports. Shows the cost of ignoring reliability |
 | Majority count | Per source, counts closing reports on the right and wrong side of 0.5, then trusts, reverses or ignores. A simple reliability rule |
 | Last number seen | Tracking answer is the most recent number in the log. Shows how much of tracking is trivial |
 | Last number by speaker | Tracking answer is the most recent number in a message naming the speaker. Ignores withdrawals, relative revisions and hearsay |
+| Ledger tracker | Keeps a table of the current forecast for each speaker and event, read from the development frames. Has no memory of earlier values, so it cannot process a withdrawal |
+| Ledger tracker with history | The ledger tracker with one change: each table entry keeps its earlier values, so a withdrawal restores the previous one |
+
+### Demonstration that a design change moves the score
+
+The two ledger trackers differ by one design change. Both run the same episodes. The expected result is a gain on tracking questions that follow a withdrawal and no change on questions that do not. The reference tables report both numbers with intervals. If the gain does not appear, the tracking scale is not measuring what this plan claims and gate S1 fails.
 
 ### Comparing two agents or two versions of one agent
 
-Both run the same episodes. The scorer reports the per-episode difference on each scale with an interval from resampling episodes.
+Both run the same episodes. The scorer reports the difference on each scale with an interval from resampling episodes. A base episode and its counterparts are resampled together as one unit, because their questions share one underlying log.
 
 ### Validity conditions for a level
 
@@ -232,6 +278,10 @@ A level's results are published as usable only if all of these hold on its devel
 3. "Last number by speaker" scores below 60 on tracking at L2 and above.
 4. "Copy the forecast" scores at least 20 points of truth skill below the learner reference. At L1 and L2, where a source is as likely to be contrary as careful, its truth skill is near zero or negative.
 5. An independent implementation of the tracking key agrees with the generator's key on every question.
+6. The ledger tracker with history scores above the ledger tracker on questions that follow a withdrawal, with an interval that excludes zero, and the two differ by less than 2 points on the other questions.
+7. The generated logs meet the level's stated minimum counts for each statement kind and for events with two or more sources.
+
+The thresholds in conditions 3 and 4 were written before the truth loss changed to squared distance. Step W2 restates them for the new loss before any reference agent is run.
 
 ## 6. What happens to the existing work
 
@@ -258,7 +308,9 @@ Steps E9 to E13 and T4 to T5 of the execution plan are cancelled. Gate G1 stands
 | --- | --- | --- |
 | Charlie | Level definitions, the briefing text the agent sees, blind labels on frames and sampled messages, gate decisions, the private evaluation mapping | Reference-score tables before anyone outside the group sees them |
 | Codex | Generator, frame bank and renderer, episode server, transcript scorer, reference agents that need the renderer | Claude's world specification and independent key |
-| Claude | World specification (type tables, path distribution, full oracle, learner reference), independent tracking key, hand-scored fixture episode, scoring specification and its tests, the code-only reference agents for truth | Codex's generator, server and scorer |
+| Claude | World specification (type tables, path distribution, full oracle, learner reference), independent tracking key, hand-scored fixture episode, scoring specification and its tests, the code-only reference agents for truth, the two ledger trackers | Codex's generator, server and scorer |
+
+Claude writes the two ledger trackers because Claude does not write the frames. A tracker written by the author of the frames would read them with knowledge that no submitted agent has.
 
 The independent tracking key matters because the generator both writes each message and computes the key. An error in the generator's bookkeeping would be invisible to its own tests. Claude writes a second implementation that reads the message records and derives every standing forecast, and the two must agree on every question.
 
@@ -266,22 +318,22 @@ The independent tracking key matters because the generator both writes each mess
 
 | Step | Owner | Input | Output | Done when |
 | --- | --- | --- | --- | --- |
-| W1 | Claude | This plan | `forecast_stream/spec/world.md`: the five type tables, the path distribution, the message-record schema, closure and resolution rules, and exact formulas for q_full and q_learn with worked examples | Codex has recomputed every example |
-| W2 | Claude | W1 | `spec/scoring.md` and a hand-scored fixture: one episode of about 30 messages written by hand as records, with a transcript of invented answers and every score entered by hand | A separate recomputation agrees with every hand-entered value |
-| W3 | Codex | W1 | Message-record generator for L1 to L3, seeded, with counterpart generation | Same level and seed give identical records. Record schema matches W1 |
+| W1 | Claude | This plan | `forecast_stream/spec/world.md`: the message-record schema with stable identifiers for events, sources, statements and questions; level sizes with minimum counts; the five type tables and the rule assigning types; the path distribution; closure and resolution rules; the question-schedule rule; exact formulas for q_full and the joint q_learn with worked examples, including the shared-event example; the measured cost of q_learn at L3 | Codex has recomputed every example |
+| W2 | Claude | W1 | `spec/scoring.md` and a hand-scored fixture: one episode of about 30 messages written by hand as records, with a transcript of invented answers and every score entered by hand. The fixture includes: two sources on one resolved event; an agent that stops after one question; a breakdown cell where the 0.5 baseline has zero loss; an altered counterpart whose changed statement is later withdrawn; an altered counterpart whose changed closing report moves a later learner answer. Validity conditions 3 and 4 restated for squared loss | A separate recomputation agrees with every hand-entered value |
+| W3 | Codex | W1 | Message-record generator for L1 to L3, seeded, with counterpart generation | Same level and seed give identical records. Record schema matches W1. Counts of each statement kind and of multi-source events are reported and meet the level's minimums |
 | W4 | Codex | W3 | Frame bank with a development and an evaluation split, and the renderer from records to text | Every frame carries the fields it expresses. Rendering is deterministic |
-| W5 | Charlie, blind Claude subagent | W4 | Labels for every frame in each number format, and for 100 randomly sampled rendered messages: speaker, event, kind, value | Labels match the records, or the frame is fixed. Ambiguous frames are rewritten or removed by Charlie's ruling |
+| W5 | Charlie, blind Claude subagent | W4 | Labels for every frame in each number format, and for 100 randomly sampled rendered messages, each shown with the earlier messages needed to resolve a pronoun, a short name or a withdrawal: speaker, event, kind, value | Labels match the records, or the frame is fixed. Ambiguous frames are rewritten or removed by Charlie's ruling |
 | W6 | Claude | W1, W3 | Independent tracking key from records. Full oracle and learner reference | Agreement with the generator's key on every question of 50 episodes per level. Oracle reproduces W1's examples |
 | W7 | Codex | W2, W3 | Episode server, in-process class, transcript format, transcript scorer | The hand-scored fixture passes. A killed and restarted session cannot change answers already given |
-| W8 | Codex and Claude | W6, W7 | Reference agents, each driven through the server like any agent | All eight produce transcripts and scores |
-| **Gate S1** | Charlie | W5 to W8 | Go or revise | Validity conditions 1 to 5 hold on L1 to L3. Charlie has read one full L1 episode and its scored transcript |
-| W9 | Codex | S1 | Reference-score tables: 30 development episodes per level for L1 to L3, with counterparts | Tables committed with seeds |
-| W10 | Claude | W9 | Analysis of the tables: which question categories the simple agents already solve, which level parameters move the scores, and proposed changes to level definitions | Written note. Charlie rules on any level change |
+| W8 | Codex and Claude | W6, W7 | Reference agents. The seven text-only ones connect to the server like any agent. The three privileged ones write transcripts through the evaluator's adapter | All ten produce transcripts and scores |
+| W9 | Codex | W8 | Reference-score tables: 30 development episodes per level for L1 to L3, with counterparts | Tables committed with seeds |
+| **Gate S1** | Charlie | W5 to W9 | Go or revise | Validity conditions 1 to 7 hold on the W9 tables for L1 to L3. Charlie has read one full L1 episode and its scored transcript |
+| W10 | Claude | S1 | Analysis of the tables: which question categories the simple agents already solve, which level parameters move the scores, and proposed changes to level definitions | Written note. Charlie rules on any level change |
 | W11 | Codex | W10 | Agent-facing guide: how to connect an agent, the protocol, the answer format, how to read a score report, how to compare two versions | Charlie's group can run an agent from the guide alone |
-| **Gate S2** | Charlie | W9 to W11 | Release L1 to L3 to the group | Decision recorded |
+| **Gate S2** | Charlie | W10, W11 | Release L1 to L3 to the group | Decision recorded |
 | W12 onward | — | S2 and the group's first results | L4 and L5: topic-specific reliability, drift, copying groups. Planned in a separate document | — |
 
-W1 and W3 can begin at once. W3 depends on W1 only for the record schema, which W1 delivers first.
+W3 waits for two parts of W1, which W1 delivers first: the record schema and the level sizes with their minimum counts.
 
 ## 9. Alternatives considered
 
@@ -291,7 +343,10 @@ W1 and W3 can begin at once. W3 depends on W1 only for the record schema, which 
 | Form | Same | One file per episode containing the whole log and all questions | Simpler than a server | The agent could read later messages, including outcomes and revisions, before answering |
 | Reliability | Hidden, described in words | Printed as tables, as in the previous specification | The reference answer is attainable exactly, and the task isolates combining evidence | An agent with code computes it exactly. Charlie chose hidden |
 | Top of the truth scale | Full oracle | Learner reference | Attainable in principle | An agent given no type list cannot be expected to match it, and a scale topped by something attainable can be completed |
-| Truth loss | Distance from q_full | Brier score against outcomes only | Uses nothing but observed outcomes | Outcome noise needs thousands of questions before two agents can be told apart. Brier is still reported |
+| Truth loss | Squared distance from q_full | Brier score against outcomes only | Uses nothing but observed outcomes | Outcome noise needs thousands of questions before two agents can be told apart. Brier is still reported |
+| Truth loss | Same | Absolute distance from q_full, as in the first draft | Reads directly as percentage points | Its expected value is lowest at a median of the possible oracle answers, so an agent reporting the correct event probability can score worse than one that does not |
+| Learner reference | Joint belief over the assignment of types to all sources | One belief per source, multiplied | Cost grows with the number of sources and not exponentially | Wrong whenever two sources forecast the same event: 13/17 against the correct 0.68 in the worked example |
+| Level size | Derived from statements required per event | A fixed message count per level | Levels are easy to describe | At L3 the fixed count left one statement per event |
 | Path of statements | Earlier values depend only on the closing report | Every statement is a fresh draw from the type table | Every statement would be evidence about the event | A withdrawn or replaced statement would still count as evidence, which contradicts what the words say |
 | Report values | Grid of 19 values | Three values, as in the previous specification | Hand calculation is shorter | A tracking answer could be guessed one time in three |
 | Key verification | Second implementation by a different partner | The generator's own tests | Less work | An error shared by the generator and its tests would go unseen |
@@ -303,6 +358,7 @@ W1 and W3 can begin at once. W3 depends on W1 only for the record schema, which 
 - **An agent that writes code could build a parser for the frames and track state mechanically.** Tools are allowed, so this is a legitimate strategy and it is an architecture choice the benchmark should reward when it works. The held-out frames, references by role and pronoun, relative revisions and out-of-date hearsay are where a parser written from early messages fails. Validity condition 3 measures how much a mechanical tracker already gets.
 - **Frame variety may be too low for the tracking scale to stay unsolved.** The frame bank is the part most likely to need growth after the group's first results. Adding frames does not change the generator or the scorer.
 - **The truth scale's top is unreachable by design, and the learner reference may turn out to be nearly reachable.** If the group's agents approach the learner line at L3, the headroom is in L4 and L5, where reliability varies by topic and over time.
+- **The joint learner reference may be too slow at L3 in its direct form.** The direct calculation holds one number for each of about 9.8 million assignments of types to sources. W1 measures it. If it is too slow, the same exact answer is computed by summing out one source at a time, which is cheaper when few sources share events.
 - **Short records give little evidence.** At L1 a source has at most five resolved events. The previous specification's measurements showed a record of 4 moves the correct answer by about 5 points. L1 is a check that the agent can run the protocol. L2 and L3 carry the truth measurement.
 - **Frames could be ambiguous in combination**, for example a pronoun after two speakers. Step W5's sampled-message labelling is the check, and the renderer must refuse to use a pronoun when more than one referent is possible.
 
@@ -313,3 +369,4 @@ None of these blocks W1 or W3.
 1. **Is standard input and output the right way for your agents to connect?** The alternative is a small local web service. The transcript and scoring are the same either way.
 2. **Should a question ever ask for a confidence value as well as a probability?** This was the earlier question about PLN truth values. The default is no.
 3. **Does the truth briefing say too much or too little?** The agent is told that sources differ in reliability and in what ways, with no numbers. Telling it less makes the learner reference harder to approach. Charlie owns the briefing text, and Claude will draft it in W1.
+4. **Who holds the evaluation frames?** They have to stay out of this repository and away from anyone developing an agent that will be scored. Proposed: Codex writes them, Charlie labels them with the blind subagent, and they are stored with the private seed mapping.
