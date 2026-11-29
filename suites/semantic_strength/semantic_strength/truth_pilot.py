@@ -65,16 +65,27 @@ def sentence(name, report, style, scenario):
     raise ValueError(f"unknown sentence style: {style}")
 
 
-def template_review():
+def template_records():
+    """Build T4 records first so later rulings can use the generator's exact inputs."""
     scenario = SCENARIOS[0]
-    passages = [sentence("Dana", report, style, scenario) for style in STYLES for report in REPORTS]
-    for names in (("Dana", "Ellis"), ("Ellis", "Dana")):
-        passages.append(" ".join([sentence(names[0], "4/5", "frequency", scenario),
-                                  sentence(names[1], "1/5", "complement", scenario)]))
-    random.Random(31).shuffle(passages)
-    return [{"item_id": f"template-{i:02}", "passage": passage,
-             "question": f"For each speaker, identify the target event and the probability they assign to it. The target is whether {scenario[0]}."}
-            for i, passage in enumerate(passages, 1)]
+    cases = [[("Dana", report, style)] for style in STYLES for report in REPORTS]
+    for a, b in (("Dana", "Ellis"), ("Ellis", "Dana")):
+        cases.append([(a, "4/5", "frequency"), (b, "1/5", "complement")])
+    random.Random(31).shuffle(cases)
+    records = []
+    for i, case in enumerate(cases, 1):
+        records.append({
+            "item_id": f"template-{i:02}",
+            "passage": " ".join(sentence(name, report, style, scenario) for name, report, style in case),
+            "question": f"For each speaker, identify the target event and the probability they assign to it. The target is whether {scenario[0]}.",
+            "event": scenario[0],
+            "reports": {name: report for name, report, _ in case},
+        })
+    return records
+
+
+def template_review():
+    return [{field: r[field] for field in ("item_id", "passage", "question")} for r in template_records()]
 
 
 def make_source(rng, name, kind, *, known, history_length):
