@@ -65,16 +65,23 @@ class Pilot(unittest.TestCase):
         self.assertEqual(len({e["event_id"] for e in events}), 60)
         self.assertEqual(Counter(e["block"] for e in events), {
             "verification_one": 6, "verification_two": 6,
-            "track_one_4": 18, "track_one_12": 18, "track_two_12": 12})
+            "track_one_4": 18, "track_one_24": 18, "track_two_24": 12})
+        # A fixture-only oracle test can pass with an obsolete generator.
+        examples = json.loads(EXAMPLES.read_text())["examples"]
+        r0 = next(e for e in examples if e["id"] == "R0")
+        expected_types = r0["sources"][0]["types"]
         pairs = defaultdict(list)
         for event in events:
             sources = event["evidence"]["sources"]
             for source in sources:
                 if event["block"].startswith("track"):
-                    self.assertEqual(len(source["types"]), 3)
+                    self.assertEqual(source["types"], expected_types)
+                    self.assertEqual(source["type_prior"], r0["sources"][0]["type_prior"])
                     self.assertEqual(len(source["history"]), int(event["block"].split("_")[-1]))
                 else:
                     self.assertEqual(len(source["types"]), 1)
+                    kind, = source["types"]
+                    self.assertEqual(source["types"][kind], expected_types[kind])
                     self.assertFalse(source["history"])
             if event["pair_id"]:
                 pairs[event["pair_id"]].append(event)

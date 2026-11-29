@@ -17,12 +17,13 @@ from .truth import reference
 REPORTS = ("1/5", "1/2", "4/5")
 STATES = {state: {"prior": "1/3", "event_probability": prob}
           for state, prob in zip(("low", "mid", "high"), REPORTS)}
-TYPE_PRIOR = dict.fromkeys(("careful", "bold", "uninformative"), "1/3")
+CAREFUL_ROWS = (("4/5", "1/10", "1/10"), ("1/10", "4/5", "1/10"), ("1/10", "1/10", "4/5"))
 TYPE_ROWS = {
-    "careful": (("4/5", "1/10", "1/10"), ("1/10", "4/5", "1/10"), ("1/10", "1/10", "4/5")),
-    "bold": (("4/5", "0", "1/5"), ("1/2", "0", "1/2"), ("1/5", "0", "4/5")),
+    "careful": CAREFUL_ROWS,
+    "contrary": tuple(reversed(CAREFUL_ROWS)),
     "uninformative": (("1/3", "1/3", "1/3"),) * 3,
 }
+TYPE_PRIOR = dict.fromkeys(TYPE_ROWS, "1/3")
 TABLES = {kind: {state: dict(zip(REPORTS, row)) for state, row in zip(STATES, rows)}
           for kind, rows in TYPE_ROWS.items()}
 STYLES = ("percentage", "frequency", "odds", "complement")
@@ -131,7 +132,7 @@ def generate(seed):
 
     def add(block, sources, scenario, passages, happened, pair=None):
         event = {"states": STATES, "sources": sources}
-        events.append({"event_id": f"truth-{seed}-{len(events) + 1:02}", "seed": seed, "block": block,
+        events.append({"event_id": f"truth-v2-{seed}-{len(events) + 1:02}", "seed": seed, "block": block,
                        "pair_id": pair, "prompt": prompt(event, scenario, passages), "passages": passages,
                        "evidence": event, "happened": happened})
 
@@ -148,8 +149,7 @@ def generate(seed):
         scenario = next(scenarios)
         sources = [make_source(rng, name, kind, known=known, history_length=history_length)
                    for name, kind in zip(("Dana", "Ellis"), kinds)]
-        # Both assignments must have positive public probability. Extremes
-        # are feasible even for Bold, whose probability of a midpoint is zero.
+        # Use opposite extremes so a swap tests which speaker made each forecast.
         reports = ["1/5", "4/5"]
         rng.shuffle(reports)
         forms = [next(styles), next(styles)]
@@ -159,16 +159,16 @@ def generate(seed):
             # Keep the history/table order fixed when exchanging the two speakers.
             assigned.sort(key=lambda s: s["name"])
             chance = reference({"states": STATES, "sources": assigned})["event_probability"]
-            add(block, assigned, scenario, passages, outcome(rng, chance), f"truth-{seed}-{block}-{pair_number}")
+            add(block, assigned, scenario, passages, outcome(rng, chance), f"truth-v2-{seed}-{block}-{pair_number}")
 
     singles("verification_one", list(TABLES) * 2, True, 0)
     for i, pair in enumerate(combinations(TABLES, 2), 1):
         swap_pair("verification_two", i, pair, True, 0)
-    for length in (4, 12):
+    for length in (4, 24):
         singles(f"track_one_{length}", [weighted_choice(rng, TYPE_PRIOR) for _ in range(18)], False, length)
     for i in range(1, 7):
         kinds = [weighted_choice(rng, TYPE_PRIOR) for _ in range(2)]
-        swap_pair("track_two_12", i, kinds, False, 12)
+        swap_pair("track_two_24", i, kinds, False, 24)
     return events
 
 
