@@ -39,3 +39,7 @@ Read the forecast in context. “Likely,” “probably,” and “I’d expect 
 For the first trial, collect independent human readings of fresh public or permissioned passages before looking at the agent answers. Choose passages where somebody actually had reason to wonder what would happen next. Record the range of defensible readings and which details people relied on. A particularly informative comparison is whether a reader grows more or less confident when the situation changes, and holds roughly the same view when someone merely retells it. If thoughtful readers remain divided, keep the alternative readings in the scoring notes or drop the item from scored use. An unlikely event occasionally occurring is consistent with a good forecast.
 
 The existing numeric forecast stream can supply a bookkeeping baseline. Claude’s LV3 proposal investigates how a speaker uses probability words by generating phrases from hidden numbers. This pilot asks what outcome the reader expects, in their own words, after seeing what people said and did. [LV3 proposal](../forecast_stream_verbal_expressions.md)
+
+## First reader trial
+
+The [qualitative outcome pilot](../qualitative_outcome_pilot.md) puts this proposal into practice with fresh public-source accounts, matched questions and an independent difficulty check. Charlie can start directly with [Packet A](../../../suites/forecast_stream/review/qualitative_pilot/packet_a.md).
