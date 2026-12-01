@@ -17,21 +17,23 @@ The list of packages lives in one place: `suites/forecast_stream/requirements.tx
 
 ## Create the environment
 
+The environment lives outside the repository, in the folder that contains the checkout. With the checkout at `agi-benchmarks/benchmarking-ai`, the environment is `agi-benchmarks/.venv`.
+
 From the repository root:
 
 ```sh
-python3.12 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -r suites/forecast_stream/requirements.txt
+python3.12 -m venv ../.venv
+../.venv/bin/python -m pip install --upgrade pip
+../.venv/bin/python -m pip install -r suites/forecast_stream/requirements.txt
 ```
 
-The directory `.venv/` is ignored by Git. Each person creates their own.
+Each person creates their own. If you prefer to keep yours inside the checkout as `.venv/`, Git ignores that directory, and you drop one `../` from every path on this page.
 
 ## Check that it works
 
 ```sh
 cd suites/forecast_stream
-../../.venv/bin/python -B -m unittest discover -s tests
+../../../.venv/bin/python -B -m unittest discover -s tests
 ```
 
 Expected: 29 tests, `OK`, in about ten seconds.
@@ -43,7 +45,7 @@ If you run the same command with a Python that has no numpy, 26 tests pass and 3
 Either call the environment's Python directly, as above, or activate it for the current shell:
 
 ```sh
-source .venv/bin/activate
+source ../.venv/bin/activate
 cd suites/forecast_stream
 python -m forecast_stream generate --level L2 --seed 9 --counts
 ```
