@@ -1,35 +1,41 @@
-# A different pilot for experiment 9
+# Experiment 9 pilot: what do you think will happen?
 
-I recommend stopping the 169-item labelling assignment here. Charlie’s experience is a finding about the task design. The partial labels can stay as a private draft. The packet has not passed human validation.
+Give a person and an agent the same short account of an everyday situation. Ask what they expect to happen and how strongly they expect it. Let them answer as they would in conversation. A sentence such as “Probably, though I wouldn’t count on it” is a complete forecast. Ask what gave them that impression when the reason would help us understand their answer.
 
-The worksheet asks the reviewer to reconstruct the generator’s records. An agent answers a different question, about a standing forecast or the likelihood of an outcome. A reader could understand an exchange perfectly and still hesitate over our message categories. Completing the packet would tell us how well people can recover that representation. Charlie wants to know whether an agent can draw a warranted inference from what people actually say. The next pilot should give humans and agents the same passage and the same question. [Current assignment](codex_forecast_stream_W4.md) · [Original experiment, row 9](../../AI-eval-experiments.csv)
+Charlie’s experience with the 169-item worksheet prompted this change. The worksheet asked a reader to recover the generator’s categories. The pilot asks the reader to make their own forecast from the circumstances. Charlie can keep the partial worksheet as a private draft. [Earlier assignment](codex_forecast_stream_W4.md) · [Original experiment, row 9](../../AI-eval-experiments.csv)
 
-## A question someone could need answered
+## Three questions to try
 
-This invented exchange illustrates the format. It is public development material.
+These scenes are invented for discussion. The sample answers illustrate readings another person could reasonably express in different words.
 
-> **Newsletter editor:** Can I leave “The clinic reopens Monday” in the notice?
->
-> **Clinic manager:** Monday is still on the rota. If the engineer signs off this weekend, we can stick with that.
->
-> **Editor:** Has she signed off?
->
-> **Manager:** She’s booked for Sunday morning.
+### The clinic
 
-**What can the editor responsibly tell patients today? What in the conversation supports that wording?**
+The Oak Street clinic has been seeing patients at a temporary site during repairs. Its last reopening date came and went. On Friday a neighbour asks the receptionist how Monday is looking. “Last time we had a date on the staff rota,” she says. “This time I’ve spent the afternoon ringing patients to move their appointments back to Oak Street.”
 
-“The clinic plans to reopen Monday, pending sign-off” is enough. The rota establishes the plan. Booking the engineer establishes an appointment. The conversation leaves the result of that appointment open. A reader might hear optimism or caution in the manager’s tone. Either reading can earn full credit if the answer preserves the condition. “The clinic has postponed reopening” also goes beyond the evidence.
+**Do you think the clinic will be seeing patients at Oak Street on Monday?**
 
-Now replace the manager’s final reply with “She signed it this morning. I’ve just taken the ‘pending approval’ line off the notice.” The editor can report that the stated condition has been met and Monday is the announced plan. The strength of the evidence changed. A paraphrase such as “Sunday morning is when she’s booked” leaves the original advice intact.
+“I’d expect so. They had a date last time too, but now they’re actually asking people to turn up there.” A more cautious “Probably, though I’d call before making a special trip” reads the same evidence sensibly. The reader can weigh the earlier delay against what the clinic is doing now.
 
-## A pilot small enough to discard
+### The encore
 
-1. **Start with three short exchanges.** Codex and Claude can curate passages from public or permissioned correspondence, minutes or interviews with enough context to understand the exchange. Retain the original source and surrounding text for review. Choose instances where an actual reader had reason to ask a follow-up. Useful candidates include a schedule mistaken for a confirmation, an apparent corroboration that traces back to the original source, and a correction that applies to only one part of an earlier claim. Mark any invented counterpart explicitly in the research records.
-2. **Ask for a short answer in ordinary language.** Use the question a participant might ask at that point. Ask for the detail that justifies the answer. Let people say what cannot be determined and why. A probability belongs in a question when the conversation supplies one or when forecasts can be calibrated against later outcomes over many cases.
-3. **Write the scoring notes before running agents.** For each item record the inference the text supports, the evidence a reader can point to, any material uncertainty, and examples of overclaiming. Accept equivalent language and defensible alternatives. Credit a qualified answer when its stated uncertainty follows from a specific gap in the evidence. Generic hedging alone earns no credit for reasoning. If independent readers disagree, examine their reasons. Accommodate both readings when both follow from the text. Revise or drop an item when a fair score requires guessing the author’s intention.
-4. **Change one meaningful detail.** Give a separate reader the paired version. Check whether their answer changes for the reason specified in the scoring notes. Also try a meaning-preserving paraphrase. Agreement across paraphrases and a justified change on the consequential edit test two abilities already central to experiment 9.
-5. **Decide whether the pilot deserves more work.** Charlie’s first role can be a brief editorial judgment on the three examples as a set. Are these questions worth asking? Codex and Claude handle preparation and revisions. If the answer is yes, collect independent human answers to fresh items and have Charlie’s group run agents on those same items. Compare which distinctions each can explain. A capable agent getting an item right is a legitimate result.
+The band has left the stage. People at the barrier are chanting for one more song. The house lights come up, music starts playing over the speakers, and a stagehand starts coiling the lead from the singer’s microphone.
 
-## What the existing plans contribute
+**Your friend wants to stay for an encore. Do you think the band will come back?**
 
-The forecast stream remains a reproducible control for literal extraction and bookkeeping. L4 adds a separate test of dependencies and memory. LV3 can measure whether agents learn an individual speaker’s use of verbal probabilities across repeated observations. Its hidden numerical value would be a poor per-item answer key for an ordinary conversation. The claim-stream proposal brings in attribution and corrections, but asking which single state a speaker occupies can flatten exactly the nuance Charlie noticed. I would pilot the human questions before investing in any of these as the answer to this concern. [L4 plan](../forecast_stream_inference_tracking.md) · [LV3 plan](../forecast_stream_verbal_expressions.md) · [Claim-stream plan](../claim_stream_benchmark.md)
+“I doubt it. The crowd wants another song, but the crew looks like it’s packing up.” For a paired version, keep the same chanting crowd and replace the final sentence with “The stage stays dark and a stagehand brings a different guitar to the singer’s microphone.” A reader who expects an encore more strongly in that version has picked up on something the crowd alone couldn’t tell them.
+
+### The wedding breakfast
+
+Conversation is still going on over coffee. The bride’s sister stands, unfolds a sheet of paper and waits. Someone near her taps a glass. People at the back turn their chairs toward her.
+
+**Do you expect the bride’s sister to give a speech in the next few moments?**
+
+“Almost certainly. She looks ready to speak and the room is making way for her.” This is an easy example on purpose. A reader can express strong confidence without listing everything that could conceivably interrupt breakfast.
+
+## How I would judge answers
+
+Read the forecast in context. “Likely,” “probably,” and “I’d expect so” can all convey much the same judgment. The circumstances and responses stay qualitative throughout. There is no hidden percentage and no required word for any scene. Give credit when the direction and strength of the forecast are defensible from what the reader knew at the time. A brief reason can distinguish a perceptive cautious answer from a stock “anything could happen.”
+
+For the first trial, collect independent human readings of fresh public or permissioned passages before looking at the agent answers. Choose passages where somebody actually had reason to wonder what would happen next. Record the range of defensible readings and which details people relied on. A particularly informative comparison is whether a reader grows more or less confident when the situation changes, and holds roughly the same view when someone merely retells it. If thoughtful readers remain divided, keep the alternative readings in the scoring notes or drop the item from scored use. An unlikely event occasionally occurring is consistent with a good forecast.
+
+The existing numeric forecast stream can supply a bookkeeping baseline. Claude’s LV3 proposal investigates how a speaker uses probability words by generating phrases from hidden numbers. This pilot asks what outcome the reader expects, in their own words, after seeing what people said and did. [LV3 proposal](../forecast_stream_verbal_expressions.md)
