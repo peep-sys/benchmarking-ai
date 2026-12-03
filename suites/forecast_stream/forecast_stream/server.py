@@ -78,7 +78,10 @@ def now():
 
 @contextmanager
 def writer(path, session):
-    with open(path, "a+b") as lock:
+    path = Path(path).resolve()
+    # On macOS, flock on the database interferes with SQLite's own locks.
+    # Keep the sidecar in place so every server locks the same inode.
+    with open(f"{path}.server.lock", "a+b") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:

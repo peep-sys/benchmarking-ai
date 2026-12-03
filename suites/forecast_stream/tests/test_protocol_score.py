@@ -98,6 +98,10 @@ class Protocol(unittest.TestCase):
                 conflict = subprocess.run(cmd, cwd=SUITE, input="", text=True, capture_output=True)
                 self.assertNotEqual(conflict.returncode, 0)
                 self.assertIn("running server", conflict.stderr)
+                alias = Path(tmp) / "alias.sqlite"
+                alias.symlink_to(db)
+                with self.assertRaisesRegex(ValueError, "running server"):
+                    serve(EpisodeSession(e), alias, io.StringIO(), io.StringIO())
                 child.stdin.write("q-0001 0.75\n")
                 child.stdin.flush()
                 for line in child.stdout:
